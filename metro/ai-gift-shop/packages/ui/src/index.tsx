@@ -1,0 +1,128 @@
+/**
+ * The gift shop's design tokens and small UI helpers.
+ *
+ * Unlike @ai-gift-shop/contracts, this package isn't shared through Module Federation: each app
+ * bundles its own copy. It holds no state and no React context (the color scheme comes from
+ * React Native's `useColorScheme`, which is shared), so two copies behave the same, and each app
+ * can take a new version of it without a Shell release.
+ */
+import React from 'react';
+import {
+  StyleSheet,
+  Text,
+  useColorScheme,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+
+export type Theme = {
+  dark: boolean;
+  background: string;
+  surface: string;
+  surfaceMuted: string;
+  text: string;
+  textMuted: string;
+  border: string;
+  accent: string;
+  onAccent: string;
+  success: string;
+};
+
+export const lightTheme: Theme = {
+  dark: false,
+  background: '#FFF7F2',
+  surface: '#FFFFFF',
+  surfaceMuted: '#FBEFEA',
+  text: '#2B1B2E',
+  textMuted: '#7A6A7D',
+  border: '#F0E1E3',
+  accent: '#F2547D',
+  onAccent: '#FFFFFF',
+  success: '#2E9E6A',
+};
+
+export const darkTheme: Theme = {
+  dark: true,
+  background: '#141016',
+  surface: '#211B24',
+  surfaceMuted: '#2B232F',
+  text: '#F7EEF6',
+  textMuted: '#A8999F',
+  border: '#382E3B',
+  accent: '#FF7096',
+  onAccent: '#1B0F14',
+  success: '#4CC38A',
+};
+
+/** Follows the device's light/dark setting. */
+export function useTheme(): Theme {
+  return useColorScheme() === 'dark' ? darkTheme : lightTheme;
+}
+
+/** Each app's color, used to outline what it renders when boundaries are shown. */
+export const APP_COLORS = {
+  gift_shell: '#64748B',
+  gift_host: '#F2547D',
+  gift_recommendations: '#8B5CF6',
+} as const;
+
+export type AppName = keyof typeof APP_COLORS;
+
+/** Formats US cents as dollars, e.g. 1299 → "$12.99". */
+export function formatPrice(cents: number): string {
+  return `$${(cents / 100).toFixed(2)}`;
+}
+
+type BoundaryFrameProps = {
+  app: AppName;
+  show: boolean;
+  style?: StyleProp<ViewStyle>;
+  children: React.ReactNode;
+};
+
+/**
+ * Outlines its children in an app's color and labels them with the app's name. The border is
+ * always there and only changes color, so toggling it doesn't move the layout.
+ */
+export function BoundaryFrame({
+  app,
+  show,
+  style,
+  children,
+}: BoundaryFrameProps) {
+  const color = APP_COLORS[app];
+  return (
+    <View
+      style={[styles.frame, show && {borderColor: color}, style]}
+      testID={`${app}-boundary`}>
+      {show && (
+        <Text style={[styles.tag, {backgroundColor: color}]}>{app}</Text>
+      )}
+      {children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  frame: {
+    borderWidth: 2,
+    borderStyle: 'dashed',
+    borderColor: 'transparent',
+    borderRadius: 18,
+  },
+  tag: {
+    position: 'absolute',
+    top: -10,
+    right: 12,
+    zIndex: 1,
+    color: 'white',
+    fontSize: 10,
+    fontWeight: '700',
+    letterSpacing: 0.4,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 999,
+    overflow: 'hidden',
+  },
+});

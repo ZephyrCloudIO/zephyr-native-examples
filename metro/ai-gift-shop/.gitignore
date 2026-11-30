@@ -1,0 +1,6 @@
+# Continuous Native Generation: `expo run:ios` / `expo run:android` generate these from app.json.
+apps/shell/ios/
+apps/shell/android/
+
+# Expo
+.expo/
