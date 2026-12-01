@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  adm-zip: ^0.6.1
+
 patchedDependencies:
   '@module-federation/metro@2.9.0':
     hash: 69517f30f5ff4324163cbe152e2ce2101431983cff60d8018927904811e86813
@@ -1330,12 +1333,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  adm-zip@0.5.18:
-    resolution: {integrity: sha512-ufJnssQGbxzLNS1Ho9bCtX4rQKCCvoVuDLHoJyc3F9dOGDB4BkWs2Ci0kv53lqocAEQ/Cbi+I2XCsNYGqVYqng==}
-    engines: {node: '>=12.0'}
-
-  adm-zip@0.6.0:
-    resolution: {integrity: sha512-XleryMhbuksdKtofnWZ9Sk+4CUTbms4Mb/EU32SZwToAyZ5RgVos/ki8n+yr0LWHOGKuakbXTuuYNHLQjhddgg==}
+  adm-zip@0.6.1:
+    resolution: {integrity: sha512-Xwrja8nx9e5o2N1my4DsKCeKpdrnACyr1wtbPxBDgGzKzKyE9kRtBFA8mWldI+RVlD7CBZNWY/wQ2+ydwOR6kQ==}
     engines: {node: '>=14.0'}
 
   agent-base@6.0.2:
@@ -3957,7 +3956,7 @@ snapshots:
       '@module-federation/managers': 2.9.0
       '@module-federation/sdk': 2.9.0
       '@module-federation/third-party-dts-extractor': 2.9.0
-      adm-zip: 0.6.0
+      adm-zip: 0.6.1
       isomorphic-ws: 5.0.0(ws@8.21.0)
       typescript: 5.0.4
       undici: 7.29.0
@@ -4251,7 +4250,7 @@ snapshots:
       '@react-native-community/cli-config': 18.0.1(typescript@5.0.4)
       '@rnef/config': 0.7.28
       '@rnef/tools': 0.7.28
-      adm-zip: 0.5.18
+      adm-zip: 0.6.1
       commander: 12.1.0
       tar: 7.5.22
       tslib: 2.8.1
@@ -4273,7 +4272,7 @@ snapshots:
     dependencies:
       '@react-native-community/cli-config-android': 18.0.1
       '@rnef/tools': 0.7.28
-      adm-zip: 0.5.18
+      adm-zip: 0.6.1
       tslib: 2.8.1
     transitivePeerDependencies:
       - supports-color
@@ -4284,7 +4283,7 @@ snapshots:
       '@react-native-community/cli-config-apple': 18.0.1
       '@rnef/tools': 0.7.28
       '@types/adm-zip': 0.5.8
-      adm-zip: 0.5.18
+      adm-zip: 0.6.1
       fast-glob: 3.3.3
       fast-xml-parser: 4.5.7
       tslib: 2.8.1
@@ -4332,7 +4331,7 @@ snapshots:
       '@clack/prompts': 0.10.1
       '@expo/fingerprint': 0.11.11
       '@types/adm-zip': 0.5.8
-      adm-zip: 0.5.18
+      adm-zip: 0.6.1
       appdirsjs: 1.2.8
       fast-glob: 3.3.3
       is-unicode-supported: 2.1.0
@@ -4459,9 +4458,7 @@ snapshots:
 
   acorn@8.19.0: {}
 
-  adm-zip@0.5.18: {}
-
-  adm-zip@0.6.0: {}
+  adm-zip@0.6.1: {}
 
   agent-base@6.0.2:
     dependencies:
