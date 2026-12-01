@@ -9,6 +9,7 @@ import {useIsFocused} from '@react-navigation/native';
 import React from 'react';
 import {
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Switch,
@@ -36,11 +37,33 @@ const APPS: {name: AppName; role: string}[] = [
 export function UnderTheHoodScreen() {
   const theme = useTheme();
   const boundaries = useBoundaries();
-  const {dependencies} = useShellServices();
+  const {dependencies, updates} = useShellServices();
+  const [checking, setChecking] = React.useState(false);
+  const [updateStatus, setUpdateStatus] = React.useState<string | null>(null);
   // Re-reads the runtime state each time the tab is opened: a remote may have loaded since.
   useIsFocused();
   const shared = sharedModules();
   const sharedNames = new Set(shared.map(module => module.name));
+
+  async function checkForUpdates() {
+    setChecking(true);
+    setUpdateStatus('Checking the loaded bundles…');
+    try {
+      const {checked, updated} = await updates.check();
+      setUpdateStatus(
+        updated > 0
+          ? `${updated} update${updated === 1 ? '' : 's'} downloaded. Reload to apply.`
+          : checked === 0
+            ? 'Nothing to check: no bundle came from Zephyr.'
+            : 'Up to date.',
+      );
+    } catch (error) {
+      console.error('[gift_host] the update check failed', error);
+      setUpdateStatus('The update check failed. Try again.');
+    } finally {
+      setChecking(false);
+    }
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.content} testID="under-the-hood">
@@ -66,6 +89,50 @@ export function UnderTheHoodScreen() {
             />
           </View>
         </Card>
+
+        <Section
+          title="Updates"
+          caption="Release builds load gift_host and gift_recommendations from Zephyr, through the Shell's update service. A newer version in their environment downloads here and applies on reload.">
+          <Card>
+            <View style={styles.buttons}>
+              <ActionButton
+                title={checking ? 'Checking…' : 'Check for updates'}
+                testID="check-for-updates"
+                disabled={checking}
+                onPress={checkForUpdates}
+              />
+              <ActionButton
+                title="Reload app"
+                testID="reload-app"
+                disabled={checking}
+                onPress={updates.reload}
+                primary
+              />
+            </View>
+            {updateStatus !== null && (
+              <Text
+                testID="update-status"
+                style={[styles.muted, {color: theme.textMuted}]}>
+                {updateStatus}
+              </Text>
+            )}
+          </Card>
+        </Section>
+
+        <Section
+          title="Environment values"
+          caption="ZE_PUBLIC_* values from gift-host's Zephyr environment, or from the build. They apply the next time the Host loads.">
+          <Card>
+            <Text style={[styles.rowName, {color: theme.text}]}>
+              ZE_PUBLIC_SHOP_BANNER
+            </Text>
+            <Text
+              testID="env-shop-banner"
+              style={[styles.muted, {color: theme.textMuted}]}>
+              {process.env.ZE_PUBLIC_SHOP_BANNER ?? 'not set'}
+            </Text>
+          </Card>
+        </Section>
 
         <Section title="Apps">
           {APPS.map(app => (
@@ -175,10 +242,56 @@ function Card({children}: {children: React.ReactNode}) {
   );
 }
 
+function ActionButton({
+  title,
+  testID,
+  disabled,
+  onPress,
+  primary = false,
+}: {
+  title: string;
+  testID: string;
+  disabled: boolean;
+  onPress: () => void;
+  primary?: boolean;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityState={{disabled}}
+      disabled={disabled}
+      onPress={onPress}
+      style={({pressed}) => [
+        styles.button,
+        {backgroundColor: primary ? theme.accent : theme.surfaceMuted},
+        (pressed || disabled) && styles.dimmed,
+      ]}>
+      <Text
+        style={[
+          styles.buttonText,
+          {color: primary ? theme.onAccent : theme.text},
+        ]}>
+        {title}
+      </Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
   content: {paddingBottom: 24},
   frame: {margin: 4, marginTop: 14, padding: 12},
   flex: {flex: 1},
+  buttons: {flexDirection: 'row', gap: 10},
+  button: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 11,
+    borderRadius: 999,
+  },
+  buttonText: {fontSize: 14, fontWeight: '700'},
+  dimmed: {opacity: 0.6},
   card: {borderRadius: 18, padding: 14, gap: 6},
   cardTitle: {fontSize: 16, fontWeight: '700'},
   muted: {fontSize: 13, lineHeight: 18},

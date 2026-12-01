@@ -6,6 +6,11 @@ import 'mf:async-require';
 
 import {withAsyncStartup} from '@module-federation/metro/bootstrap';
 import {registerRootComponent} from 'expo';
+import ZephyrNativeCache from 'zephyr-native-cache';
+
+// Caches the bundles the Shell loads and checks them for updates. It registers before anything
+// loads the Host.
+ZephyrNativeCache.register();
 
 // Renders the Shell once the federation runtime has initialized its share scope.
 registerRootComponent(withAsyncStartup(() => require('./src/Shell'))());

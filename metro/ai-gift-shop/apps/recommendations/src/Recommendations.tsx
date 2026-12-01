@@ -14,6 +14,15 @@ import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {recommend} from './rank';
 
 /**
+ * How many squishes to show. `ZE_PUBLIC_RECOMMENDATIONS_LIMIT` on this remote's Zephyr environment
+ * changes it without a new build.
+ */
+function recommendationLimit(): number {
+  const limit = Number(process.env.ZE_PUBLIC_RECOMMENDATIONS_LIMIT);
+  return Number.isInteger(limit) && limit > 0 ? limit : 4;
+}
+
+/**
  * `gift_recommendations/Recommendations`: a carousel of squishes to buy next.
  *
  * Everything it needs crosses the boundary through the contract: the catalog and the cart come
@@ -36,6 +45,7 @@ export default function Recommendations({
     catalog.products,
     anchor,
     new Set(excludeProductIds),
+    recommendationLimit(),
   );
   if (recommendations.length === 0) return null;
 

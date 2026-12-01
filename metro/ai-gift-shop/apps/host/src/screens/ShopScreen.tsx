@@ -38,6 +38,16 @@ export function ShopScreen() {
             <Text style={[styles.subtitle, {color: theme.textMuted}]}>
               Soft, squeezable mascots for the model maximalist in your life.
             </Text>
+            {process.env.ZE_PUBLIC_SHOP_BANNER ? (
+              <Text
+                testID="shop-banner"
+                style={[
+                  styles.banner,
+                  {backgroundColor: theme.accent, color: theme.onAccent},
+                ]}>
+                {process.env.ZE_PUBLIC_SHOP_BANNER}
+              </Text>
+            ) : null}
           </View>
         }
         renderItem={({item}) =>
@@ -69,4 +79,15 @@ const styles = StyleSheet.create({
   },
   title: {marginTop: 4, fontSize: 32, fontWeight: '900'},
   subtitle: {marginTop: 6, fontSize: 15, lineHeight: 21},
+  // ZE_PUBLIC_SHOP_BANNER, set on gift-host's Zephyr environment.
+  banner: {
+    alignSelf: 'flex-start',
+    marginTop: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    overflow: 'hidden',
+    fontSize: 13,
+    fontWeight: '700',
+  },
 });

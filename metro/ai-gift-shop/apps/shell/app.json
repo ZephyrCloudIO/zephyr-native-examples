@@ -12,6 +12,7 @@
     },
     "android": {
       "package": "io.zephyr.examples.aigiftshop"
-    }
+    },
+    "plugins": ["./plugins/with-federated-bundle"]
   }
 }

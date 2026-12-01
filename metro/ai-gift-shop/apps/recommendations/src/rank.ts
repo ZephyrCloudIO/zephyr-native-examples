@@ -2,17 +2,16 @@ import type {Product} from '@ai-gift-shop/contracts';
 
 export type Recommendation = {product: Product; reason: string};
 
-const LIMIT = 4;
-
 /**
- * Picks squishes to show next to `anchor`: shared traits count most, a similar squishiness
- * helps, and another provider's squish beats a second one from the same lab. Without an
- * anchor, the softest squishes come first.
+ * Picks up to `limit` squishes to show next to `anchor`: shared traits count most, a similar
+ * squishiness helps, and another provider's squish beats a second one from the same lab. Without
+ * an anchor, the softest squishes come first.
  */
 export function recommend(
   products: readonly Product[],
   anchor: Product | undefined,
   exclude: ReadonlySet<string>,
+  limit: number,
 ): Recommendation[] {
   const candidates = products.filter(
     product => product.id !== anchor?.id && !exclude.has(product.id),
@@ -20,7 +19,7 @@ export function recommend(
   if (anchor === undefined)
     return [...candidates]
       .sort((a, b) => b.squishiness - a.squishiness || a.price - b.price)
-      .slice(0, LIMIT)
+      .slice(0, limit)
       .map(product => ({product, reason: 'Crowd favourite'}));
 
   return candidates
@@ -39,6 +38,6 @@ export function recommend(
       };
     })
     .sort((a, b) => b.score - a.score || a.product.price - b.product.price)
-    .slice(0, LIMIT)
+    .slice(0, limit)
     .map(({product, reason}) => ({product, reason}));
 }

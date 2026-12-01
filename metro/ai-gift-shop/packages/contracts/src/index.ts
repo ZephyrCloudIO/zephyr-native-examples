@@ -32,14 +32,31 @@ export type Haptics = {
 /** A package the Shell binary links, as listed in the Shell's package.json. */
 export type ShellDependency = {name: string; version: string};
 
+/** The outcome of an update check. */
+export type UpdateCheck = {
+  /** Loaded bundles whose environment was checked. */
+  checked: number;
+  /** Bundles with a newer version downloaded, which apply on the next reload. */
+  updated: number;
+};
+
+/** Over-the-air updates of the Host and remotes. The Shell backs it with zephyr-native-cache. */
+export type Updates = {
+  /** Downloads newer versions of the bundles this app has loaded. */
+  check(): Promise<UpdateCheck>;
+  /** Restarts the JavaScript app without closing it, applying downloaded updates. */
+  reload(): void;
+};
+
 /**
  * What the Shell hands every bundle. The Host and remotes depend on these interfaces, not on
- * expo-haptics or expo-sqlite: those native modules stay a Shell decision, and a bundle built
- * against this contract runs on any Shell that provides it.
+ * expo-haptics, expo-sqlite or zephyr-native-cache: those native modules stay a Shell decision,
+ * and a bundle built against this contract runs on any Shell that provides it.
  */
 export type ShellServices = {
   haptics: Haptics;
   storage: KeyValueStore;
+  updates: Updates;
   /** The packages this binary was built with. */
   dependencies: readonly ShellDependency[];
 };

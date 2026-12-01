@@ -3,7 +3,14 @@
   "compilerOptions": {
     "strict": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    // The `react-native` export condition resolves zephyr-native-cache to its TypeScript sources,
+    // which don't check under these settings. Check against its published declarations.
+    "paths": {
+      "zephyr-native-cache": [
+        "./node_modules/zephyr-native-cache/lib/typescript/index.d.ts"
+      ]
+    }
   },
   "include": ["**/*.ts", "**/*.tsx"]
 }

@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "start": "expo start --port 8083",
+    "publish:ios": "ZE_ENV=${ZE_ENV:-demo-ios} react-native bundle-mf-remote --platform ios --dev false",
+    "publish:android": "ZE_ENV=${ZE_ENV:-demo-android} react-native bundle-mf-remote --platform android --dev false",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -17,6 +19,7 @@
   "devDependencies": {
     "@module-federation/metro": "2.9.5",
     "@module-federation/runtime": "2.9.5",
+    "@react-native-community/cli": "20.2.0",
     "@types/react": "19.3.3",
     "babel-preset-expo": "58.0.27",
     "metro": "0.87.1",
@@ -24,7 +27,8 @@
     "metro-file-map": "0.87.1",
     "metro-resolver": "0.87.1",
     "metro-source-map": "0.87.1",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "zephyr-metro-plugin": "1.9.0"
   },
   "expo": {
     "install": {
