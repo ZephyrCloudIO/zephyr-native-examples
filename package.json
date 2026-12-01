@@ -16,6 +16,9 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ],
+    "overrides": {
+      "adm-zip": "^0.6.1"
+    },
     "patchedDependencies": {
       "zephyr-metro-plugin@0.0.0-canary.85": "patches/zephyr-metro-plugin@0.0.0-canary.85.patch"
     }
