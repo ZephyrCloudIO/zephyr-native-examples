@@ -16,11 +16,13 @@
     "onlyBuiltDependencies": [
       "esbuild"
     ],
+    "overrides": {
+      "adm-zip": "^0.6.1"
+    },
     "patchedDependencies": {
-      "@module-federation/metro@2.9.0": "patches/@module-federation__metro@2.9.0.patch",
       "expo@58.1.0": "patches/expo@58.1.0.patch",
       "expo-modules-jsi@58.0.24": "patches/expo-modules-jsi@58.0.24.patch",
-      "zephyr-metro-plugin@0.0.0-canary.81": "patches/zephyr-metro-plugin@0.0.0-canary.81.patch",
+      "zephyr-metro-plugin@0.0.0-canary.85": "patches/zephyr-metro-plugin@0.0.0-canary.85.patch",
       "@module-federation/metro@2.9.5": "patches/@module-federation__metro@2.9.5.patch"
     },
     "peerDependencyRules": {
