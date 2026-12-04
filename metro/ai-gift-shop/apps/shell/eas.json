@@ -16,7 +16,8 @@
   "submit": {
     "testing": {
       "ios": {
-        "appleTeamId": "766PLUYVHQ"
+        "appleTeamId": "766PLUYVHQ",
+        "ascAppId": "6843111918"
       }
     }
   }

@@ -4,3 +4,6 @@ apps/shell/android/
 
 # Expo
 .expo/
+
+# EAS local builds
+*.ipa
