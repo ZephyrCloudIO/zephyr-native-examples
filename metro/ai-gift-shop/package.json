@@ -1,0 +1,22 @@
+{
+  "name": "ai-gift-shop-example",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "cd ../.. && metro/ai-gift-shop/node_modules/.bin/turbo run start --filter='./metro/ai-gift-shop/apps/*'",
+    "dev:reset": "cd ../.. && metro/ai-gift-shop/node_modules/.bin/turbo run start --filter='./metro/ai-gift-shop/apps/*' -- --clear",
+    "ios": "pnpm --filter @ai-gift-shop/shell run ios",
+    "android": "pnpm --filter @ai-gift-shop/shell run android",
+    "adbreverse": "adb reverse tcp:8081 tcp:8081 && adb reverse tcp:8082 tcp:8082 && adb reverse tcp:8083 tcp:8083",
+    "publish:ios": "pnpm --filter @ai-gift-shop/recommendations run publish:ios && pnpm --filter @ai-gift-shop/host run publish:ios",
+    "publish:android": "pnpm --filter @ai-gift-shop/recommendations run publish:android && pnpm --filter @ai-gift-shop/host run publish:android",
+    "ios:release": "pnpm --filter @ai-gift-shop/shell run ios:release",
+    "android:release": "pnpm --filter @ai-gift-shop/shell run android:release",
+    "typecheck": "pnpm -r --filter './apps/*' --filter './packages/*' run typecheck",
+    "images": "node scripts/render-images.mjs"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6",
+    "turbo": "2.11.13"
+  }
+}

@@ -36,3 +36,5 @@ dist/
 **/zephyr-manifest.json
 .bundle
 
+# Git worktrees
+.worktrees/

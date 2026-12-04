@@ -9,3 +9,4 @@ dist/
 pnpm-lock.yaml
 **/Podfile.lock
 **/Gemfile.lock
+metro/ai-gift-shop/apps/host/src/catalog/images.ts

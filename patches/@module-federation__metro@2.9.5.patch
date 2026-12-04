@@ -1,0 +1,70 @@
+diff --git a/babel-plugin/index.js b/babel-plugin/index.js
+index 2581c2236b1d553dddf0287d2510bc27d0a32bd5..858db8d2fc2dc82418ad198adcbf72fb60b8e8b9 100644
+--- a/babel-plugin/index.js
++++ b/babel-plugin/index.js
+@@ -84,6 +84,21 @@ function moduleFederationMetroBabelPlugin() {
+   return {
+     name: 'module-federation-metro-babel-plugin',
+     visitor: {
++      // `__METRO_GLOBAL_PREFIX__` is a global that each bundle sets when it is evaluated, so
++      // once a nested remote's entry has run it holds that remote's name in every bundle.
++      // Code that reads it later (Expo's and Metro's async require, the federation loader and
++      // dev server lookup) would then load a Host's split bundles through the remote's loader,
++      // from the remote's origin. Each module only ever means its own bundle, so inline it.
++      Identifier(path, state) {
++        if (
++          path.node.name !== '__METRO_GLOBAL_PREFIX__' ||
++          !state.opts.globalPrefix ||
++          !path.isReferencedIdentifier()
++        ) {
++          return;
++        }
++        path.replaceWith(t.stringLiteral(state.opts.globalPrefix));
++      },
+       CallExpression(path, state) {
+         if (state.opts.blacklistedPaths.includes(state.filename)) {
+           return;
+diff --git a/dist/plugin/babel-transformer.js b/dist/plugin/babel-transformer.js
+index 90252e90f9e03439f162ea2d8a1fa40e61222482..161c0f761df0e4a5ee07b840706f92ab9ea83e04 100644
+--- a/dist/plugin/babel-transformer.js
++++ b/dist/plugin/babel-transformer.js
+@@ -53,7 +53,8 @@ function createBabelTransformer({ blacklistedPaths, federationConfig, originalBa
+             {
+                 blacklistedPaths,
+                 remotes: federationConfig.remotes,
+-                shared: federationConfig.shared
++                shared: federationConfig.shared,
++                globalPrefix: federationConfig.name
+             }
+         ],
+         enableInitializeCorePatching ? '@module-federation/metro/babel-plugin/patch-initialize-core' : void 0,
+diff --git a/dist/plugin/babel-transformer.mjs b/dist/plugin/babel-transformer.mjs
+index 278eeaa183f197ade1579a8b95204de159d4815c..cffa7b00c09890ac67f7a4999233d35453f948f6 100644
+--- a/dist/plugin/babel-transformer.mjs
++++ b/dist/plugin/babel-transformer.mjs
+@@ -12,7 +12,8 @@ function createBabelTransformer({ blacklistedPaths, federationConfig, originalBa
+             {
+                 blacklistedPaths,
+                 remotes: federationConfig.remotes,
+-                shared: federationConfig.shared
++                shared: federationConfig.shared,
++                globalPrefix: federationConfig.name
+             }
+         ],
+         enableInitializeCorePatching ? '@module-federation/metro/babel-plugin/patch-initialize-core' : void 0,
+diff --git a/dist/runtime/remote-entry.js b/dist/runtime/remote-entry.js
+index d71bf2971a2800b5f3c470e45c3f04a55b1ab51f..18fe4dc4ba1b472492201f49a79e1ba7217f25cf 100644
+--- a/dist/runtime/remote-entry.js
++++ b/dist/runtime/remote-entry.js
+@@ -41,7 +41,10 @@ async function init(shared = {}, initScope = []) {
+         hmr.setup();
+         hmrInitialized = true;
+     }
+-    await Promise.all(Object.keys(shared).map(loadSharedToRegistry));
++    // The share scope comes from the container that loads this one and can hold packages this
++    // container never declared (a nested remote under a Host). Only declared ones have a config
++    // to load them with; loading any other fails with "undefined is not a function".
++    await Promise.all(Object.keys(shared).filter((id) => id in usedShared).map(loadSharedToRegistry));
+     return instance;
+ }
+ globalThis.__FEDERATION__ ??= {};

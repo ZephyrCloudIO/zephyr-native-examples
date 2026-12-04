@@ -20,7 +20,19 @@
       "adm-zip": "^0.6.1"
     },
     "patchedDependencies": {
-      "zephyr-metro-plugin@0.0.0-canary.85": "patches/zephyr-metro-plugin@0.0.0-canary.85.patch"
+      "expo@58.1.0": "patches/expo@58.1.0.patch",
+      "expo-modules-jsi@58.0.24": "patches/expo-modules-jsi@58.0.24.patch",
+      "zephyr-metro-plugin@0.0.0-canary.85": "patches/zephyr-metro-plugin@0.0.0-canary.85.patch",
+      "@module-federation/metro@2.9.5": "patches/@module-federation__metro@2.9.5.patch"
+    },
+    "peerDependencyRules": {
+      "allowedVersions": {
+        "@module-federation/metro@2.9.5>metro": "0.87.1",
+        "@module-federation/metro@2.9.5>metro-config": "0.87.1",
+        "@module-federation/metro@2.9.5>metro-file-map": "0.87.1",
+        "@module-federation/metro@2.9.5>metro-resolver": "0.87.1",
+        "@module-federation/metro@2.9.5>metro-source-map": "0.87.1"
+      }
     }
   }
 }

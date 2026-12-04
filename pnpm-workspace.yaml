@@ -1,3 +1,6 @@
 packages:
   - metro/native-shell
   - metro/native-shell/apps/*
+  - metro/ai-gift-shop
+  - metro/ai-gift-shop/apps/*
+  - metro/ai-gift-shop/packages/*

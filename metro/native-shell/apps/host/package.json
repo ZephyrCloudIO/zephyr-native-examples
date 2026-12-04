@@ -22,6 +22,7 @@
     "@module-federation/metro-plugin-rnef": "0.0.0-main-20261130201655",
     "@module-federation/runtime": "0.0.0-main-20261130201655",
     "@react-native/babel-preset": "0.80.0",
+    "@react-native/community-cli-plugin": "0.80.0",
     "@react-native/metro-config": "0.80.0",
     "@react-native/typescript-config": "0.80.0",
     "@rnef/cli": "^0.7.25",
@@ -30,6 +31,11 @@
     "@rnef/plugin-metro": "^0.7.25",
     "@types/jest": "^29.5.13",
     "@types/react": "^19.1.0",
+    "metro": "0.82.5",
+    "metro-config": "0.82.5",
+    "metro-file-map": "0.82.5",
+    "metro-resolver": "0.82.5",
+    "metro-source-map": "0.82.5",
     "typescript": "5.0.4",
     "zephyr-metro-plugin": "0.0.0-canary.85"
   }

@@ -3,8 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "cd ../.. && metro/native-shell/node_modules/.bin/turbo run start",
-    "dev:reset": "cd ../.. && metro/native-shell/node_modules/.bin/turbo run start -- --reset-cache",
+    "dev": "cd ../.. && metro/native-shell/node_modules/.bin/turbo run start --filter='./metro/native-shell/apps/*'",
+    "dev:reset": "cd ../.. && metro/native-shell/node_modules/.bin/turbo run start --filter='./metro/native-shell/apps/*' -- --reset-cache",
     "pods": "pnpm --filter native_shell run pods",
     "ios": "pnpm --filter native_shell run ios",
     "android": "pnpm --filter native_shell run android",

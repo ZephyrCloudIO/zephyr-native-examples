@@ -1,0 +1,51 @@
+{
+  "name": "@ai-gift-shop/shell",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start --port 8081",
+    "ios": "expo run:ios --no-bundler",
+    "android": "expo run:android --no-bundler",
+    "ios:release": "expo prebuild -p ios && ZE_ENV=${ZE_ENV:-demo-ios} react-native run-ios --mode Release --no-packager",
+    "android:release": "expo prebuild -p android && ZE_ENV=${ZE_ENV:-demo-android} react-native run-android --mode release --no-packager",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-gift-shop/contracts": "workspace:*",
+    "@ai-gift-shop/ui": "workspace:*",
+    "expo": "58.1.0",
+    "expo-haptics": "58.0.8",
+    "expo-image": "58.0.19",
+    "expo-sqlite": "58.0.18",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.30.1",
+    "zephyr-native-cache": "1.9.0"
+  },
+  "devDependencies": {
+    "@module-federation/metro": "2.9.5",
+    "@module-federation/runtime": "2.9.5",
+    "@react-native-community/cli": "20.2.0",
+    "@react-native-community/cli-platform-android": "20.2.0",
+    "@react-native-community/cli-platform-ios": "20.2.0",
+    "@react-native/community-cli-plugin": "0.88.1",
+    "@types/react": "19.3.3",
+    "babel-preset-expo": "58.0.27",
+    "metro": "0.87.1",
+    "metro-config": "0.87.1",
+    "metro-file-map": "0.87.1",
+    "metro-resolver": "0.87.1",
+    "metro-source-map": "0.87.1",
+    "typescript": "6.0.3",
+    "zephyr-metro-plugin": "1.9.0"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "metro"
+      ]
+    }
+  }
+}

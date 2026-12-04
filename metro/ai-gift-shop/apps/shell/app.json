@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "AI Gift Shop",
+    "slug": "ai-gift-shop",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "io.zephyr.examples.aigiftshop",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "io.zephyr.examples.aigiftshop"
+    },
+    "plugins": ["./plugins/with-federated-bundle"]
+  }
+}

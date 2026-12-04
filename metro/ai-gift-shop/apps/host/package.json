@@ -1,0 +1,45 @@
+{
+  "name": "@ai-gift-shop/host",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "expo start --port 8082",
+    "publish:ios": "ZE_ENV=${ZE_ENV:-demo-ios} react-native bundle-mf-remote --platform ios --dev false",
+    "publish:android": "ZE_ENV=${ZE_ENV:-demo-android} react-native bundle-mf-remote --platform android --dev false",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-gift-shop/contracts": "workspace:*",
+    "@ai-gift-shop/ui": "workspace:*",
+    "@react-navigation/bottom-tabs": "7.22.0",
+    "@react-navigation/native": "7.5.2",
+    "@react-navigation/native-stack": "7.21.1",
+    "expo": "58.1.0",
+    "expo-image": "58.0.19",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.30.1"
+  },
+  "devDependencies": {
+    "@module-federation/metro": "2.9.5",
+    "@module-federation/runtime": "2.9.5",
+    "@react-native-community/cli": "20.2.0",
+    "@types/react": "19.3.3",
+    "babel-preset-expo": "58.0.27",
+    "metro": "0.87.1",
+    "metro-config": "0.87.1",
+    "metro-file-map": "0.87.1",
+    "metro-resolver": "0.87.1",
+    "metro-source-map": "0.87.1",
+    "typescript": "6.0.3",
+    "zephyr-metro-plugin": "1.9.0"
+  },
+  "expo": {
+    "install": {
+      "exclude": [
+        "metro"
+      ]
+    }
+  }
+}
