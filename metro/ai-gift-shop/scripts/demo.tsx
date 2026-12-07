@@ -67,7 +67,7 @@ const published = new Map<string, string>();
 // After a publish moves an environment, Zephyr's edge served the new manifest within 2 seconds in
 // our measurements. A fresh install launched before that would load the previous version, so
 // Phase 1 starts at least this long after the last publish.
-const EDGE_PROPAGATION_MS = 10_000;
+const EDGE_PROPAGATION_MS = 5_000;
 let lastPublishAt = 0;
 
 /**
