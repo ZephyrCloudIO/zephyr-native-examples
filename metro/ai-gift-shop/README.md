@@ -137,12 +137,12 @@ Zephyr replaces `${target}` with `ios` or `android`. Builds with `EXPO_PUBLIC_DE
 
 Every application has four environments: an environment serves one version, and a version is built for one platform. Each follows the tag of the same name:
 
-| Environment and tag                    | Tag conditions                                                                  | Moved by                                                                                                                                   |
-| -------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `production-ios`, `production-android` | CI, branch `main`, the platform. For `gift-shell`: branch `main`, the platform. | The [publish workflow](../../.github/workflows/ai-gift-shop-publish.yml) on `main`; any Shell build from `main`, EAS local builds included |
-| `demo-ios`, `demo-android`             | The platform                                                                    | Every build, by anyone                                                                                                                     |
+| Environment and tag                    | Tag conditions                                                   | Moved by                                                                                              |
+| -------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `production-ios`, `production-android` | CI, branch `main`, the platform. For `gift-shell`: the platform. | The [publish workflow](../../.github/workflows/ai-gift-shop-publish.yml) on `main`; every Shell build |
+| `demo-ios`, `demo-android`             | The platform                                                     | Every build, by anyone                                                                                |
 
-The `gift-shell` production tags leave out CI because no workflow builds the Shell: TestFlight builds run `eas build --local` from `main`. Other builds upload a version without moving a production environment.
+The `gift-shell` production tags match only the platform for now, so every Shell build, demo or TestFlight, moves them and the environment always has a version for a Release build's `runtimeManifest` to resolve. Other builds of the Host and the remote upload a version without moving a production environment.
 
 Environment values reach the apps at runtime, without a new build:
 

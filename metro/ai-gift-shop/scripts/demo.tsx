@@ -64,9 +64,10 @@ const ZEPHYR_APP: Record<Remote, string> = {
 /** The Zephyr build number of each publish, keyed `<remote>@<version>`, for the pause messages. */
 const published = new Map<string, string>();
 
-// After a publish moves an environment, Zephyr's edge can serve the previous manifest for up to a
-// minute. A fresh install that launched in that window would load the old version.
-const EDGE_PROPAGATION_MS = 60_000;
+// After a publish moves an environment, Zephyr's edge served the new manifest within 2 seconds in
+// our measurements. A fresh install launched before that would load the previous version, so
+// Phase 1 starts at least this long after the last publish.
+const EDGE_PROPAGATION_MS = 10_000;
 let lastPublishAt = 0;
 
 /**
