@@ -7,3 +7,6 @@ apps/shell/android/
 
 # EAS local builds
 *.ipa
+
+# Shell builds for the update demo (scripts/demo.tsx)
+apps/shell/build/

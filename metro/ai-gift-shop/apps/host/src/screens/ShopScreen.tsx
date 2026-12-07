@@ -1,5 +1,5 @@
 import {useCatalog, type Product} from '@ai-gift-shop/contracts';
-import {BoundaryFrame, useTheme} from '@ai-gift-shop/ui';
+import {BoundaryFrame, useTheme, VersionBadge} from '@ai-gift-shop/ui';
 import {useNavigation} from '@react-navigation/native';
 import {FlatList, StyleSheet, Text, View} from 'react-native';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -29,6 +29,7 @@ export function ShopScreen() {
         contentContainerStyle={styles.content}
         ListHeaderComponent={
           <View style={styles.hero}>
+            <VersionBadge app="gift_host" style={styles.version} />
             <Text style={[styles.kicker, {color: theme.accent}]}>
               Squishes from the AI labs
             </Text>
@@ -71,6 +72,8 @@ const styles = StyleSheet.create({
   content: {padding: 12, paddingBottom: 24, gap: 12},
   row: {gap: 12},
   hero: {paddingHorizontal: 4, paddingBottom: 8},
+  // The demo's version badge (VersionBadge), above the kicker.
+  version: {marginBottom: 10},
   kicker: {
     fontSize: 12,
     fontWeight: '800',

@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "name": "ai-gift-shop-example",
   "version": "0.0.1",
   "private": true,
@@ -12,11 +13,20 @@
     "publish:android": "pnpm --filter @ai-gift-shop/recommendations run publish:android && pnpm --filter @ai-gift-shop/host run publish:android",
     "ios:release": "pnpm --filter @ai-gift-shop/shell run ios:release",
     "android:release": "pnpm --filter @ai-gift-shop/shell run android:release",
-    "typecheck": "pnpm -r --filter './apps/*' --filter './packages/*' run typecheck",
+    "demo:ios": "node --import tsx scripts/demo.tsx ios",
+    "demo:android": "node --import tsx scripts/demo.tsx android",
+    "typecheck": "pnpm -r --filter './apps/*' --filter './packages/*' run typecheck && tsc -p scripts",
     "images": "node scripts/render-images.mjs"
   },
   "devDependencies": {
+    "@types/node": "25.6.0",
+    "@types/react": "19.3.3",
+    "execa": "9.6.1",
+    "ink": "7.0.0",
+    "react": "19.3.0",
     "sharp": "0.35.6",
-    "turbo": "2.11.13"
+    "tsx": "4.21.0",
+    "turbo": "2.11.13",
+    "typescript": "6.0.3"
   }
 }

@@ -1,3 +1,5 @@
+// Expo's globals, for `process.env.EXPO_PUBLIC_DEMO_VERSION`, in every app that checks this file.
+/// <reference types="expo/types" />
 /**
  * The gift shop's design tokens and small UI helpers.
  *
@@ -74,6 +76,36 @@ export function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
 
+/**
+ * The demo version this bundle was built as (`v1`, `v2`, `v3`), from `EXPO_PUBLIC_DEMO_VERSION`
+ * at build time; undefined outside the demo's builds (scripts/demo.tsx). Expo inlines the value
+ * into each app's own copy of this package, so every app reports its own version.
+ */
+export const DEMO_VERSION: string | undefined =
+  process.env.EXPO_PUBLIC_DEMO_VERSION;
+
+/**
+ * The app's name and demo version in the app's color, so an update shows on screen. Renders
+ * nothing outside the demo's builds.
+ */
+export function VersionBadge({
+  app,
+  style,
+}: {
+  app: AppName;
+  style?: StyleProp<ViewStyle>;
+}) {
+  if (DEMO_VERSION === undefined) return null;
+  return (
+    <View style={[styles.badge, {backgroundColor: APP_COLORS[app]}, style]}>
+      <Text style={styles.badgeApp}>{app}</Text>
+      <Text style={styles.badgeVersion} testID={`${app}-version`}>
+        {DEMO_VERSION}
+      </Text>
+    </View>
+  );
+}
+
 type BoundaryFrameProps = {
   app: AppName;
   show: boolean;
@@ -125,4 +157,15 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     overflow: 'hidden',
   },
+  badge: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  badgeApp: {color: 'white', fontSize: 11, fontWeight: '600', opacity: 0.85},
+  badgeVersion: {color: 'white', fontSize: 13, fontWeight: '900'},
 });

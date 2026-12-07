@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+---
+# Phase 2: v2 of both is published. The Shell finds the new versions and asks to restart, listing
+# each app as its download finishes. After the restart the Host runs v2, and the v2 remote throws
+# while rendering: the Host shows its error card where the carousel was.
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_recommendations
+    timeout: 240000
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_host
+    timeout: 240000
+- tapOn:
+    id: update-restart
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v2
+    timeout: 60000
+- runFlow: open-product.yaml
+- extendedWaitUntil:
+    visible:
+      id: gift_recommendations-failed
+    timeout: 30000
+- assertVisible:
+    id: gift_recommendations-error
+    text: .*v2.*

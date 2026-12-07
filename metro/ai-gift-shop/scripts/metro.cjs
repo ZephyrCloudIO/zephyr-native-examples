@@ -64,6 +64,17 @@ function federate(appDir, config, federation) {
   // - It falls back to `expo`'s own dependencies: the shared expo-modules-core, and the Babel
   //   helpers babel-preset-expo compiles to.
   // - It polyfills ReadableStream, which `expo/fetch` (Expo's global fetch) reads responses with.
+  // - Its transform cache varies by each `EXPO_PUBLIC_*` value babel-preset-expo inlines. Under
+  //   React Native's CLI it doesn't: a module transformed with one value was reused with another
+  //   (the update demo's v3 publish shipped v2). Keying the whole cache on the values keeps them
+  //   apart.
+  config.cacheVersion = [
+    config.cacheVersion,
+    ...Object.keys(process.env)
+      .filter(name => name.startsWith('EXPO_PUBLIC_'))
+      .sort()
+      .map(name => `${name}=${process.env[name]}`),
+  ].join('\0');
   config.server.unstable_serverRoot = appDir;
   const expoDir = path.dirname(resolveFromApp(appDir, 'expo/package.json'));
   config.resolver.extraNodeModules = {

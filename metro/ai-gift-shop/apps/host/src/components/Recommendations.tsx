@@ -25,8 +25,7 @@ export function Recommendations(props: Props) {
   const {show} = useBoundaries();
   return (
     <RemoteErrorBoundary title={props.title}>
-      <React.Suspense
-        fallback={<Placeholder title={props.title} state="loading" />}>
+      <React.Suspense fallback={<Placeholder title={props.title} />}>
         <RemoteRecommendations
           {...props}
           showBoundary={show}
@@ -39,12 +38,12 @@ export function Recommendations(props: Props) {
 
 class RemoteErrorBoundary extends React.Component<
   {title: string; children: React.ReactNode},
-  {failed: boolean}
+  {error: Error | null}
 > {
-  state = {failed: false};
+  state: {error: Error | null} = {error: null};
 
-  static getDerivedStateFromError() {
-    return {failed: true};
+  static getDerivedStateFromError(error: Error) {
+    return {error};
   }
 
   componentDidCatch(error: Error) {
@@ -52,34 +51,45 @@ class RemoteErrorBoundary extends React.Component<
   }
 
   render() {
-    return this.state.failed ? (
-      <Placeholder title={this.props.title} state="failed" />
-    ) : (
+    return this.state.error === null ? (
       this.props.children
+    ) : (
+      <Placeholder title={this.props.title} error={this.state.error} />
     );
   }
 }
 
-function Placeholder({
-  title,
-  state,
-}: {
-  title: string;
-  state: 'loading' | 'failed';
-}) {
+/**
+ * Holds the carousel's place while the remote loads, and shows the error when it failed to load
+ * or threw while rendering.
+ */
+function Placeholder({title, error}: {title: string; error?: Error}) {
   const theme = useTheme();
   const {show} = useBoundaries();
   return (
     <BoundaryFrame app="gift_recommendations" show={show}>
-      <View style={styles.body} testID={`gift_recommendations-${state}`}>
+      <View
+        style={styles.body}
+        testID={`gift_recommendations-${error === undefined ? 'loading' : 'failed'}`}>
         <Text style={[styles.title, {color: theme.text}]}>{title}</Text>
         <View style={[styles.tile, {backgroundColor: theme.surfaceMuted}]}>
-          {state === 'loading' ? (
+          {error === undefined ? (
             <ActivityIndicator color={APP_COLORS.gift_recommendations} />
           ) : (
-            <Text style={[styles.message, {color: theme.textMuted}]}>
-              Recommendations are unavailable right now.
-            </Text>
+            <>
+              <Text style={[styles.failed, {color: theme.text}]}>
+                ⚠️ gift_recommendations failed
+              </Text>
+              <Text
+                style={[styles.message, {color: theme.textMuted}]}
+                numberOfLines={4}
+                testID="gift_recommendations-error">
+                {error.message}
+              </Text>
+              <Text style={[styles.message, {color: theme.textMuted}]}>
+                The rest of the shop keeps working.
+              </Text>
+            </>
           )}
         </View>
       </View>
@@ -98,6 +108,9 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 8,
+    padding: 18,
   },
-  message: {fontSize: 13},
+  failed: {fontSize: 15, fontWeight: '800'},
+  message: {fontSize: 13, textAlign: 'center'},
 });

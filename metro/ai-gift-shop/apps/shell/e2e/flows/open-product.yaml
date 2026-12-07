@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+# From the Shop tab: opens a product page and scrolls to the recommendations carousel, which loads
+# the remote. Callers wait for the state they expect: a version badge, or the Host's error card.
+- tapOn:
+    id: product-claude-mochi
+- extendedWaitUntil:
+    visible:
+      id: product-screen
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: gift_recommendations-boundary
+    direction: DOWN
+    timeout: 20000

@@ -6,8 +6,10 @@ import {
 import {
   APP_COLORS,
   BoundaryFrame,
+  DEMO_VERSION,
   formatPrice,
   useTheme,
+  VersionBadge,
 } from '@ai-gift-shop/ui';
 import {Image} from 'expo-image';
 import {Pressable, ScrollView, StyleSheet, Text, View} from 'react-native';
@@ -36,6 +38,12 @@ export default function Recommendations({
   onSelectProduct,
   showBoundary,
 }: RecommendationsProps) {
+  // The demo's broken release (scripts/demo.tsx): v2 throws while rendering, and the Host's
+  // error boundary shows the failure where the carousel would be.
+  if (DEMO_VERSION === 'v2')
+    throw new Error(
+      "gift_recommendations v2 ranked squishes by a rating the catalog doesn't have",
+    );
   const theme = useTheme();
   const catalog = useCatalog();
   const cart = useCart();
@@ -52,7 +60,10 @@ export default function Recommendations({
   return (
     <BoundaryFrame app="gift_recommendations" show={showBoundary}>
       <View style={styles.body} testID="gift_recommendations">
-        <Text style={[styles.title, {color: theme.text}]}>{title}</Text>
+        <View style={styles.header}>
+          <Text style={[styles.title, {color: theme.text}]}>{title}</Text>
+          <VersionBadge app="gift_recommendations" />
+        </View>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -123,7 +134,14 @@ export default function Recommendations({
 
 const styles = StyleSheet.create({
   body: {paddingVertical: 14},
-  title: {fontSize: 18, fontWeight: '800', marginHorizontal: 14},
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    marginHorizontal: 14,
+  },
+  title: {flexShrink: 1, fontSize: 18, fontWeight: '800'},
   // Cards are 210pt tall; the Host's placeholder holds the same height (226 with padding).
   row: {paddingHorizontal: 14, paddingVertical: 8, gap: 12},
   card: {width: 148, height: 210, borderRadius: 18, padding: 8},
