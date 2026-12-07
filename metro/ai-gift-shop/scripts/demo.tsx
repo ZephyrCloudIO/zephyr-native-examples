@@ -86,7 +86,7 @@ async function publish(
     line => {
       log(line);
       // `gift-host.zephyr-native-examples.zephyrcloudio#10375`, printed before and after the
-      // build: the last one is the deployed version, `rodrigo-10375-gift-host-…` in its URL and
+      // build: the last one is the deployed version, `<user>-10375-gift-host-…` in its URL and
       // `….10375` in its dashboard name. Zephyr colors its output, so the ANSI escapes go first.
       const plain = String(line).replace(/\x1b\[[0-9;]*m/g, '');
       const match = new RegExp(

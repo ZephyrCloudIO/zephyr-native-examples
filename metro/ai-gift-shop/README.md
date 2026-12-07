@@ -155,11 +155,11 @@ The Host and the remote read them as `process.env.ZE_PUBLIC_*`; Zephyr builds re
 
 The Shell follows its own environment (`runtimeManifest`): each launch applies the `zephyr-manifest.json` that the previous launch fetched from `gift-shell`'s environment for the platform, then fetches a fresh one. A remote override for `gift_host` there points every installed Shell at another Host environment, tag or version from the second launch after the change, with no new binary. The first launch of a new binary uses the build-time `gift-host@production-${target}`.
 
-Zephyr keeps that `gift_host` entry on the environment (its dependencies, the remote override), and a new Shell version deployed there doesn't replace it. Deploying a demo build to a production environment, or the other way round, leaves it pointing at the other environment's Host: check `gift-shell`'s `production-ios` and `production-android` dependencies name `gift-host@production-<platform>`.
+Zephyr keeps an environment's dependency entries: a new Shell version deployed there only adds the applications the environment doesn't have yet. So the first Shell version deployed to an environment sets its `gift_host` entry, and later versions, whatever Host they were built against, leave it alone; only a remote override changes it. See [Publishing](#publishing) for the build that would point production at the demo Host.
 
 ### Publishing
 
-On `main`, `.github/workflows/ai-gift-shop-publish.yml` publishes the remote, then the Host, for both platforms, which moves the production environments. It needs the repository secret `ZE_SECRET_TOKEN`. By hand, from `metro/ai-gift-shop`:
+On `main`, `.github/workflows/ai-gift-shop-publish.yml` publishes the remote, then the Host, for both platforms, which moves the production environments. It needs the repository secret `ZE_SECRET_TOKEN`; without it the workflow's first step fails. Changes to Markdown files alone don't trigger it. By hand, from `metro/ai-gift-shop`:
 
 ```bash
 pnpm publish:ios       # the remote, then the Host
@@ -168,9 +168,29 @@ pnpm publish:android   # the same for Android
 pnpm android:release   # a Release Shell on an emulator
 ```
 
-These build against the production environments and move the demo ones. Add `EXPO_PUBLIC_DEMO_VERSION=v1` to build against the demo environments instead, e.g. for a Release Shell before production has a Host. Zephyr builds need a Zephyr login (the first one opens a browser; `ZE_SECRET_TOKEN` skips it) and a git repository with at least one commit, since the branch and commit come from git. A Release Shell needs no Metro and no `adb reverse`.
+These build against the production environments and move the demo ones. Add `EXPO_PUBLIC_DEMO_VERSION=v1` to build against the demo environments instead. Zephyr builds need a Zephyr login (the first one opens a browser; `ZE_SECRET_TOKEN` skips it) and a git repository with at least one commit, since the branch and commit come from git. A Release Shell needs no Metro and no `adb reverse`.
 
-A Release Shell build fails while `gift-shell` has no version in the environment its `runtimeManifest` names. For the first build on a platform, remove `runtimeManifest` from `apps/shell/zephyr.config.cjs`, build, then put it back and build again. Gradle doesn't track `zephyr.config.cjs` or the environment, so on Android delete `apps/shell/android/app/build/generated/assets` before the second build, or it reuses the earlier bundle.
+Don't build a Release Shell with `EXPO_PUBLIC_DEMO_VERSION` to work around a production environment that has no Host yet. `gift-shell`'s production tags match only the platform, so that build is deployed to `gift-shell`'s `production-<platform>` too, and if it's the first Shell version there it sets that environment's `gift_host` to `gift-host@demo-<platform>` for good. Run the publish workflow first instead, and check that `gift-shell`'s `production-ios` and `production-android` dependencies name `gift-host@production-<platform>`.
+
+A Release Shell build fails while `gift-shell` has no version in the environment its `runtimeManifest` names. For the first build on a platform, remove `runtimeManifest` from `apps/shell/zephyr.config.cjs`, build, then put it back and build again. Gradle doesn't track `zephyr.config.cjs` or the environment, so on Android delete `apps/shell/android/app/build/generated/assets` before the second build, or it reuses the earlier bundle. This is temporary: see [How the builds work](#how-the-builds-work).
+
+### TestFlight
+
+`apps/shell/eas.json` has a `testing` profile that builds the Shell for the App Store with EAS, keeping the build number on EAS and incrementing it on each build, and a `testing` submit profile for TestFlight. `app.json` declares no non-exempt encryption, so TestFlight skips the export-compliance question.
+
+`production-ios` must serve a Host first: the build resolves `gift-host@production-ios`, as any Release Shell does (see [Publishing](#publishing)). Then, from `metro/ai-gift-shop/apps/shell`:
+
+```bash
+ZE_SECRET_TOKEN=… pnpm dlx eas-cli@latest build -p ios --profile testing --local
+pnpm dlx eas-cli@latest submit -p ios --profile testing --path build-<timestamp>.ipa
+```
+
+- **No EAS JavaScript bundle step.** EAS's "Bundle JavaScript" step runs `expo export:embed`, which doesn't run Module Federation, so the profile sets `EAS_BUILD_DISABLE_BUNDLE_JAVASCRIPT_STEP`. Xcode's bundle phase runs `bundle-mf-host` instead ([How the builds work](#how-the-builds-work)).
+- **`ZE_SECRET_TOKEN`.** That bundle phase is the Shell's Zephyr build: it resolves the Host and uploads the Shell, without a terminal for Zephyr's login. Like every Shell build, it moves `gift-shell`'s `demo-ios` and `production-ios`.
+- **Ruby.** Local builds run fastlane and CocoaPods from a temporary directory, so the Ruby that has them must be the global one, or must be selected with `RBENV_VERSION`.
+- **Keychain.** Local builds fail if the login keychain holds another certificate with the same name as the one EAS signs with.
+
+To build your own copy, replace in `app.json` the Expo account (`owner`), the EAS project (`extra.eas.projectId`), the Apple team (`ios.appleTeamId`) and the bundle identifier (`ios.bundleIdentifier`, and `android.package`), and in `eas.json` the Apple team (`submit.testing.ios.appleTeamId`) and the App Store Connect app (`ascAppId`).
 
 ### Update demo
 
@@ -191,7 +211,9 @@ It needs `ZE_SECRET_TOKEN` (the builds run without a terminal, so Zephyr can't o
 
 ### How the builds work
 
-- **Commands.** `react-native bundle-mf-remote` publishes the Host and the remote, and `react-native bundle-mf-host` bundles and publishes the Shell. Both come from `zephyr-metro-plugin`, registered in each app's `react-native.config.js`. When Metro runs under one of them, `scripts/metro.cjs` wraps the config with `withZephyr`, which resolves `remoteDependencies` and rewrites the `ZE_PUBLIC_*` reads; `expo start` keeps the localhost remotes.
-- **The Shell's bundle phase.** Expo's Release builds bundle with `expo export:embed`, which doesn't run Module Federation. The config plugin `apps/shell/plugins/with-federated-bundle.js` makes Xcode and Gradle run `bundle-mf-host` through React Native's CLI instead.
-- **Expo CLI's additions.** React Native's CLI loads the same Metro config without what Expo CLI adds to it, so `scripts/metro.cjs` adds it back for these builds: serving from the app, falling back to `expo`'s own dependencies (`expo-modules-core`, `@babel/runtime`), Expo's `ReadableStream` polyfill, and a transform cache keyed on the `EXPO_PUBLIC_*` values. Without the polyfill, Expo's `fetch` fails on the Shell's first request with `Property 'ReadableStream' doesn't exist`. Without the cache key, a build reuses modules transformed with another value: the update demo's v3 publish shipped v2.
+- **Commands.** `react-native bundle-mf-remote` publishes the Host and the remote, and `react-native bundle-mf-host` bundles and publishes the Shell. Both come from `zephyr-metro-plugin`, registered in each app's `react-native.config.js`. When Metro runs under one of them, `scripts/metro.cjs` wraps the config with `withZephyr`, which resolves `remoteDependencies` and rewrites the `ZE_PUBLIC_*` reads; `expo start` keeps the localhost remotes. `metro.cjs` tells the commands apart and finds the platform by reading the command line (`zephyrTarget()`), until [ZephyrCloudIO/zephyr-packages#825](https://github.com/ZephyrCloudIO/zephyr-packages/pull/825) makes `withZephyr` take both from the running command.
+- **The Shell's bundle phase.** Expo's Release builds bundle with `expo export:embed`, which doesn't run Module Federation. The config plugin `apps/shell/plugins/with-federated-bundle.js` makes Xcode and Gradle run `bundle-mf-host` through React Native's CLI instead. It's temporary: [module-federation/core#5367](https://github.com/module-federation/core/pull/5367) adds the same config plugin to `@module-federation/metro-plugin-rnc-cli`.
+- **Expo CLI's additions.** React Native's CLI loads the same Metro config without what Expo CLI adds to it, so `scripts/metro.cjs` adds it back for these builds: serving from the app, falling back to `expo`'s own dependencies (`expo-modules-core`, `@babel/runtime`), Expo's `ReadableStream` polyfill, and a transform cache keyed on the `EXPO_PUBLIC_*` values. Without the polyfill, Expo's `fetch` fails on the Shell's first request with `Property 'ReadableStream' doesn't exist`. Without the cache key, a build reuses modules transformed with another value: the update demo's v3 publish shipped v2. [module-federation/core#5366](https://github.com/module-federation/core/pull/5366) makes the bundle commands add the first three themselves; the cache key stays until they also vary the transform cache by these values, so check that PR before removing it.
+- **Environment labels.** Builds don't set `ZE_ENV`, so they carry no environment label, and the tags' conditions (CI, branch, platform) decide which environments a build moves. [ZephyrCloudIO/zephyr-packages#824](https://github.com/ZephyrCloudIO/zephyr-packages/pull/824) lets `zephyr.config.*` label a build with an environment such as `production-${target}`, so each build can name the environment `scripts/environment.cjs` picks for it and the tags can match on that.
+- **The first Release Shell.** Building once without `runtimeManifest` is temporary: with [ZephyrCloudIO/zephyr-packages#827](https://github.com/ZephyrCloudIO/zephyr-packages/pull/827) and [ZephyrCloudIO/zephyr-cloud-io#4816](https://github.com/ZephyrCloudIO/zephyr-cloud-io/pull/4816), a build binds an existing environment before its first version, so an existing application needs no such build. A brand-new application still needs one build without `runtimeManifest`, which creates it.
 - **The native cache.** The Shell registers `zephyr-native-cache` in `index.js` and adds its runtime plugin to its federation config. The plugin caches the Host and remote bundles, checks them for newer versions, and applies environment values and overrides; runtime plugins register globally, so it handles the Host's remote too. When it has downloaded a newer version, the Shell's update prompt (`apps/shell/src/UpdatePrompt.tsx`) lists the apps that changed and offers to restart; it sits in the Shell so it still shows when the Host or the remote is broken. Under the hood's **Check for updates** and **Reload app** call it through the Shell's `updates` service, and the Shell's **Retry** screen reloads with it, which also applies a `gift_host` override fetched during the failed launch.

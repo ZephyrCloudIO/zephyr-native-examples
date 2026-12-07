@@ -7,6 +7,10 @@ const {withAppBuildGradle, withDangerousMod} = require('expo/config-plugins');
  * (react-native.config.js) instead of Expo's `export:embed`, which doesn't run Module Federation.
  * That command is also the Shell's Zephyr build: it resolves the Host from Zephyr and uploads the
  * Shell. Debug builds load the JavaScript from Metro and don't run either.
+ *
+ * Temporary: module-federation/core#5367 adds this config plugin to
+ * `@module-federation/metro-plugin-rnc-cli`; once released, app.json lists that package in
+ * `plugins` instead of this file.
  */
 const IOS_BUNDLE_ENV = `
 # Module Federation host bundle (plugins/with-federated-bundle.js)

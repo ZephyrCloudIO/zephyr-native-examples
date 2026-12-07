@@ -39,7 +39,12 @@ function fromApp(appDir, id) {
   return require(resolveFromApp(appDir, id));
 }
 
-/** The platform of a Zephyr build, or undefined outside one. */
+/**
+ * The platform of a Zephyr build, or undefined outside one. withZephyr needs the platform as
+ * `target` and can't tell a bundle command from `expo start`, so the config reads both from the
+ * command line. Temporary: ZephyrCloudIO/zephyr-packages#825 makes withZephyr take them from the
+ * running bundle command, after which this function and the `target` option can go.
+ */
 function zephyrTarget() {
   const command = process.argv[2];
   if (command !== 'bundle-mf-host' && command !== 'bundle-mf-remote')
@@ -59,7 +64,8 @@ function federate(appDir, config, federation) {
     return withModuleFederation(config, federation, options);
 
   // React Native's CLI runs these builds, not Expo's, so what Expo CLI adds to its Metro config is
-  // added here:
+  // added here. Temporary: module-federation/core#5366 makes the bundle commands add the first
+  // three themselves.
   // - It serves from the app, so asset paths are relative to it.
   // - It falls back to `expo`'s own dependencies: the shared expo-modules-core, and the Babel
   //   helpers babel-preset-expo compiles to.
@@ -67,7 +73,8 @@ function federate(appDir, config, federation) {
   // - Its transform cache varies by each `EXPO_PUBLIC_*` value babel-preset-expo inlines. Under
   //   React Native's CLI it doesn't: a module transformed with one value was reused with another
   //   (the update demo's v3 publish shipped v2). Keying the whole cache on the values keeps them
-  //   apart.
+  //   apart. This stays until the bundle commands vary the transform cache by these values
+  //   themselves; check module-federation/core#5366 before removing it.
   config.cacheVersion = [
     config.cacheVersion,
     ...Object.keys(process.env)
