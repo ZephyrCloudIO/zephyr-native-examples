@@ -155,6 +155,8 @@ The Host and the remote read them as `process.env.ZE_PUBLIC_*`; Zephyr builds re
 
 The Shell follows its own environment (`runtimeManifest`): each launch applies the `zephyr-manifest.json` that the previous launch fetched from `gift-shell`'s environment for the platform, then fetches a fresh one. A remote override for `gift_host` there points every installed Shell at another Host environment, tag or version from the second launch after the change, with no new binary. The first launch of a new binary uses the build-time `gift-host@production-${target}`.
 
+Zephyr keeps that `gift_host` entry on the environment (its dependencies, the remote override), and a new Shell version deployed there doesn't replace it. Deploying a demo build to a production environment, or the other way round, leaves it pointing at the other environment's Host: check `gift-shell`'s `production-ios` and `production-android` dependencies name `gift-host@production-<platform>`.
+
 ### Publishing
 
 On `main`, `.github/workflows/ai-gift-shop-publish.yml` publishes the remote, then the Host, for both platforms, which moves the production environments. It needs the repository secret `ZE_SECRET_TOKEN`. By hand, from `metro/ai-gift-shop`:
