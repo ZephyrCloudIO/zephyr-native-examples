@@ -1,0 +1,46 @@
+# Publishes the AI Gift Shop's Host and recommendations remote to Zephyr from main. Their
+# `production-ios` and `production-android` tags match CI builds of main for each platform, so
+# these publishes move the production environments that Release Shells load.
+name: Publish the AI Gift Shop remotes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - metro/ai-gift-shop/**
+      - patches/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/ai-gift-shop-publish.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ai-gift-shop-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish (${{ matrix.platform }})
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, android]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The remote first: the Host's build resolves gift-recommendations@production-<platform>.
+      - run: pnpm publish:${{ matrix.platform }}
+        working-directory: metro/ai-gift-shop
+        env:
+          ZE_SECRET_TOKEN: ${{ secrets.ZE_SECRET_TOKEN }}

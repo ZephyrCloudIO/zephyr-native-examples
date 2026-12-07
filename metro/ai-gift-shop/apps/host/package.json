@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "start": "expo start --port 8082",
-    "publish:ios": "ZE_ENV=${ZE_ENV:-demo-ios} react-native bundle-mf-remote --platform ios --dev false",
-    "publish:android": "ZE_ENV=${ZE_ENV:-demo-android} react-native bundle-mf-remote --platform android --dev false",
+    "publish:ios": "react-native bundle-mf-remote --platform ios --dev false",
+    "publish:android": "react-native bundle-mf-remote --platform android --dev false",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
