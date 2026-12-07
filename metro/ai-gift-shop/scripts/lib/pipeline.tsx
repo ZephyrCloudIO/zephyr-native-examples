@@ -8,15 +8,13 @@ import {join} from 'node:path';
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
-export type Status = 'pending' | 'running' | 'done' | 'failed' | 'skipped';
+export type Status = 'pending' | 'running' | 'done' | 'failed';
 
 // Styled log lines let `pause()` highlight specific tokens (version numbers,
 // environment names) without coloring the whole message. `pause()` parses
 // `**…**` markers in the caller's message and emits them as `highlight`
-// segments; callers don't need to construct segments by hand.
-//
-// Plain strings keep the existing call sites (exec, publishRemote, etc.)
-// working unchanged — they just render as normal lines.
+// segments; callers don't need to construct segments by hand. Plain strings
+// render as normal lines.
 export type Accent = 'label' | 'highlight' | 'prompt';
 export interface InlineSegment {
   text: string;
@@ -51,11 +49,7 @@ function parseAccents(
 
 export interface TaskDef {
   title: string;
-  skip?: () => string | false;
-  run: (
-    log: (msg: LogMessage) => void,
-    serverLog: (label: string, msg: string) => void,
-  ) => Promise<void>;
+  run: (log: (msg: LogMessage) => void) => Promise<void>;
 }
 
 interface TaskState {
@@ -65,22 +59,12 @@ interface TaskState {
   elapsed: number;
 }
 
-interface ServerState {
-  label: string;
-  logs: string[];
-}
-
 // ── Shared lifecycle state ─────────────────────────────────────────────────
 
-const bgProcesses: ResultPromise[] = [];
 let activeProc: ResultPromise | null = null;
 let exitFailed = false;
 let forceExitTimer: ReturnType<typeof setTimeout> | null = null;
 let shuttingDown = false;
-
-export function registerBgProcess(p: ResultPromise): void {
-  bgProcesses.push(p);
-}
 
 function restoreTerminal(): void {
   process.stdout.write('\x1b[?1006l\x1b[?1000l');
@@ -94,11 +78,6 @@ function killAll(signal: NodeJS.Signals): void {
   if (activeProc) {
     try {
       activeProc.kill(signal);
-    } catch {}
-  }
-  for (const p of bgProcesses) {
-    try {
-      p.kill(signal);
     } catch {}
   }
 }
@@ -123,8 +102,9 @@ process.on('exit', restoreTerminal);
 
 // ── Pause coordination ─────────────────────────────────────────────────────
 // Both runners (CI and TUI) serve pause requests via `pause(message, log)`.
-// The instruction goes into the current task's log pane; CI also reads raw
-// stdin for the continuation key. TUI relies on App's useInput handler.
+// The instruction goes into the current task's log pane; CI reads the
+// continuation key itself (`readContinueKey`). TUI relies on App's useInput
+// handler.
 
 let pauseResolver: (() => void) | null = null;
 let currentMode: 'ci' | 'tui' = 'ci';
@@ -138,6 +118,37 @@ export function resolvePause(): void {
   const r = pauseResolver;
   pauseResolver = null;
   r();
+}
+
+// The CI runner's continuation key. A terminal's stdin is read raw while
+// paused, so SPACE and ENTER arrive as typed and Ctrl+C arrives as `\x03`
+// instead of SIGINT: it aborts like SIGINT, with exit code 130. Afterwards the
+// terminal's mode is restored and stdin paused, so Ctrl+C sends SIGINT again
+// and stdin doesn't keep the process alive. Piped stdin continues on any input.
+function readContinueKey(): void {
+  const stdin = process.stdin;
+  const wasRaw = stdin.isTTY && stdin.isRaw;
+  if (stdin.isTTY) stdin.setRawMode(true);
+  const stop = () => {
+    stdin.off('data', onData);
+    if (stdin.isTTY) stdin.setRawMode(wasRaw);
+    stdin.pause();
+  };
+  const onData = (chunk: Buffer) => {
+    const keys = chunk.toString();
+    if (stdin.isTTY) {
+      if (keys.includes('\x03')) {
+        stop();
+        cleanup();
+        process.exit(130);
+      }
+      if (!/[ \r\n]/.test(keys)) return;
+    }
+    stop();
+    resolvePause();
+  };
+  // An earlier pause paused stdin, and a new 'data' listener doesn't resume it.
+  stdin.on('data', onData).resume();
 }
 
 export interface PauseOptions {
@@ -169,20 +180,7 @@ export async function pause(
       segments: [{text: '▸ ', accent: 'prompt'}, {text: promptText}],
     });
     log('');
-
-    if (currentMode === 'ci') {
-      const onData = () => {
-        process.stdin.off('data', onData);
-        try {
-          process.stdin.setRawMode?.(true);
-        } catch {}
-        resolvePause();
-      };
-      try {
-        process.stdin.setRawMode?.(false);
-      } catch {}
-      process.stdin.once('data', onData);
-    }
+    if (currentMode === 'ci') readContinueKey();
     // TUI mode: App's useInput handler calls resolvePause() on SPACE/ENTER.
   });
   // No confirmation line — the next task's output is the signal that we moved on.
@@ -312,20 +310,12 @@ function ciRender(msg: LogMessage): string {
 async function runCI(taskDefs: TaskDef[]): Promise<void> {
   const log = (prefix: string) => (msg: LogMessage) =>
     console.log(`[${prefix}] ${ciRender(msg)}`);
-  const serverLog = (label: string, msg: string) =>
-    console.log(`[${label}] ${msg}`);
 
   for (const def of taskDefs) {
-    const skipMsg = def.skip?.();
-    if (skipMsg) {
-      console.log(`⏭ ${def.title} — ${skipMsg}`);
-      continue;
-    }
-
     console.log(`\n▶ ${def.title}`);
     const t0 = Date.now();
     try {
-      await def.run(log(def.title), serverLog);
+      await def.run(log(def.title));
       const sec = Math.floor((Date.now() - t0) / 1000);
       console.log(`✓ ${def.title} (${sec}s)`);
     } catch (err) {
@@ -345,14 +335,12 @@ const ICON: Record<Status, string> = {
   running: '◉',
   done: '✓',
   failed: '✗',
-  skipped: '‣',
 };
 const CLR: Record<Status, string> = {
   pending: '#4b5563',
   running: '#8b5cf6',
   done: '#22c55e',
   failed: '#ef4444',
-  skipped: '#6b7280',
 };
 
 function elapsed(ms: number): string {
@@ -360,9 +348,7 @@ function elapsed(ms: number): string {
   return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m${s % 60}s`;
 }
 
-function useMouseScroll(
-  onScroll: (direction: 'up' | 'down', row: number) => void,
-) {
+function useMouseScroll(onScroll: (direction: 'up' | 'down') => void) {
   const callbackRef = useRef(onScroll);
   callbackRef.current = onScroll;
   useEffect(() => {
@@ -372,14 +358,13 @@ function useMouseScroll(
       const now = Date.now();
       if (now - lastScrollTime < 50) return;
       const str = data.toString();
-      const re = /\x1b\[<(\d+);\d+;(\d+)[Mm]/g;
+      const re = /\x1b\[<(\d+);\d+;\d+[Mm]/g;
       let match: RegExpExecArray | null;
       while ((match = re.exec(str)) !== null) {
         const button = parseInt(match[1]!, 10);
-        const row = parseInt(match[2]!, 10);
         if (button === 64 || button === 65) {
           lastScrollTime = now;
-          callbackRef.current(button === 64 ? 'up' : 'down', row);
+          callbackRef.current(button === 64 ? 'up' : 'down');
           break;
         }
       }
@@ -456,12 +441,9 @@ function TaskListPane({
         {isShuttingDown ? (
           <Text color="#ef4444">Shutting down… press again to force</Text>
         ) : (
-          <Box flexDirection="column">
-            <Text color="#374151">
-              ↑↓ cycle tasks · ⇥ cycle servers · q quit
-            </Text>
-            <Text color="#374151">[ copy task logs · ] copy server logs</Text>
-          </Box>
+          <Text color="#374151">
+            ↑↓ cycle tasks · [ copy task logs · q quit
+          </Text>
         )}
       </Box>
     </Box>
@@ -552,46 +534,6 @@ function LogPane({
   );
 }
 
-function ServerListPane({
-  servers,
-  selected,
-  width,
-}: {
-  servers: ServerState[];
-  selected: number;
-  width: number;
-}) {
-  return (
-    <Box flexDirection="column" paddingX={1}>
-      <Text bold color="#e2e8f0">
-        {' '}
-        Servers
-      </Text>
-      <Box>
-        <HRule width={width - 2} />
-      </Box>
-      <Box flexDirection="column">
-        {servers.length === 0 ? (
-          <Text color="#374151">Waiting...</Text>
-        ) : (
-          servers.map((s, i) => {
-            const sel = i === selected;
-            return (
-              <Box key={`s${i}`}>
-                <Text color="#22c55e">● </Text>
-                <Text color={sel ? '#ffffff' : '#a1a1aa'} bold={sel}>
-                  {s.label}
-                </Text>
-                <Text color="#374151"> {s.logs.length}</Text>
-              </Box>
-            );
-          })
-        )}
-      </Box>
-    </Box>
-  );
-}
-
 function App({
   taskDefs: defs,
   title,
@@ -609,11 +551,8 @@ function App({
       elapsed: 0,
     })),
   );
-  const [servers, setServers] = useState<ServerState[]>([]);
   const [taskIdx, setTaskIdx] = useState(0);
-  const [serverIdx, setServerIdx] = useState(0);
   const [taskScroll, setTaskScroll] = useState(0);
-  const [serverScroll, setServerScroll] = useState(0);
   const [notification, setNotification] = useState('');
   const [isShuttingDown, setIsShuttingDown] = useState(false);
   const {exit} = useApp();
@@ -622,7 +561,6 @@ function App({
   const runningRef = useRef(true);
 
   const taskLogBuf = useRef<Map<number, LogMessage[]>>(new Map());
-  const serverLogBuf = useRef<Map<string, string[]>>(new Map());
 
   const addLog = useCallback((idx: number, msg: LogMessage) => {
     const buf = taskLogBuf.current;
@@ -630,16 +568,10 @@ function App({
     buf.get(idx)!.push(msg);
   }, []);
 
-  const addServerLog = useCallback((label: string, msg: string) => {
-    const buf = serverLogBuf.current;
-    if (!buf.has(label)) buf.set(label, []);
-    buf.get(label)!.push(msg);
-  }, []);
-
-  // Drain buffered logs into task/server state. Extracted so we can force a
-  // flush on exit — without it, a task that fails faster than the 150ms poll
-  // (e.g. a synchronous preflight throw) exits before its log ever renders,
-  // leaving the log pane empty for the failed task.
+  // Drain buffered logs into task state. Extracted so we can force a flush on
+  // exit — without it, a task that fails faster than the 150ms poll (e.g. a
+  // synchronous preflight throw) exits before its log ever renders, leaving
+  // the log pane empty for the failed task.
   const flushLogs = useCallback(() => {
     const tb = taskLogBuf.current;
     if (tb.size > 0) {
@@ -651,21 +583,6 @@ function App({
           return lines ? {...t, logs: [...t.logs, ...lines]} : t;
         }),
       );
-    }
-    const sb = serverLogBuf.current;
-    if (sb.size > 0) {
-      const snap = new Map(sb);
-      sb.clear();
-      setServers((prev: ServerState[]) => {
-        const next = [...prev];
-        for (const [label, lines] of snap) {
-          const idx = next.findIndex((s: ServerState) => s.label === label);
-          if (idx >= 0)
-            next[idx] = {...next[idx]!, logs: [...next[idx]!.logs, ...lines]};
-          else next.push({label, logs: lines});
-        }
-        return next;
-      });
     }
   }, []);
 
@@ -682,19 +599,10 @@ function App({
     );
   }, []);
 
-  const serverH = Math.max(6, Math.floor(height * 0.25));
-  const taskH = height - serverH - 1;
-
-  useMouseScroll(
-    useCallback(
-      (direction: 'up' | 'down', row: number) => {
-        const setter = row <= taskH ? setTaskScroll : setServerScroll;
-        if (direction === 'up') setter((s: number) => s + 3);
-        else setter((s: number) => Math.max(0, s - 3));
-      },
-      [taskH],
-    ),
-  );
+  useMouseScroll((direction: 'up' | 'down') => {
+    if (direction === 'up') setTaskScroll((s: number) => s + 3);
+    else setTaskScroll((s: number) => Math.max(0, s - 3));
+  });
 
   useInput((input, key) => {
     if ((input === ' ' || key.return) && isPaused()) {
@@ -709,13 +617,6 @@ function App({
       setTaskIdx(i => Math.min(defs.length - 1, i + 1));
       setTaskScroll(0);
     }
-    if (key.tab) {
-      setServers((s: ServerState[]) => {
-        setServerIdx((i: number) => (s.length > 0 ? (i + 1) % s.length : 0));
-        return s;
-      });
-      setServerScroll(0);
-    }
     if (input === '[') {
       const task = tasks[taskIdx];
       if (task && task.logs.length > 0) {
@@ -723,14 +624,6 @@ function App({
           () => {},
         );
         setNotification(`✓ Copied ${task.logs.length} task lines`);
-        setTimeout(() => setNotification(''), 3000);
-      }
-    }
-    if (input === ']') {
-      const server = servers[serverIdx];
-      if (server && server.logs.length > 0) {
-        execa('pbcopy', {input: server.logs.join('\n')}).catch(() => {});
-        setNotification(`✓ Copied ${server.logs.length} server lines`);
         setTimeout(() => setNotification(''), 3000);
       }
     }
@@ -751,16 +644,10 @@ function App({
         if (!runningRef.current) break;
         const def = defs[i]!;
         setTaskIdx(i);
-        const skipMsg = def.skip?.();
-        if (skipMsg) {
-          addLog(i, `Skipped: ${skipMsg}`);
-          setStatus(i, 'skipped');
-          continue;
-        }
         setStatus(i, 'running');
         const t0 = Date.now();
         try {
-          await def.run(msg => addLog(i, msg), addServerLog);
+          await def.run(msg => addLog(i, msg));
           setStatus(i, 'done', Date.now() - t0);
         } catch (err) {
           addLog(
@@ -788,7 +675,7 @@ function App({
       <Box>
         <Text color="#1f2937">{'─'.repeat(cols)}</Text>
       </Box>
-      <Box height={taskH - 1}>
+      <Box height={height - 1}>
         <Box width={listW} flexShrink={0} flexDirection="column">
           <TaskListPane
             tasks={tasks}
@@ -801,35 +688,13 @@ function App({
           />
         </Box>
         <Box width={1} flexShrink={0} flexDirection="column">
-          <VLine height={taskH} />
+          <VLine height={height - 1} />
         </Box>
         <LogPane
           title={`${ICON[tasks[taskIdx]!.status]} ${tasks[taskIdx]!.title}`}
           logs={tasks[taskIdx]!.logs}
-          height={taskH}
+          height={height - 1}
           scrollOffset={taskScroll}
-          width={logW}
-        />
-      </Box>
-      <Box>
-        <Text color="#1f2937">{'─'.repeat(cols)}</Text>
-      </Box>
-      <Box height={serverH}>
-        <Box width={listW} flexShrink={0} flexDirection="column">
-          <ServerListPane
-            servers={servers}
-            selected={serverIdx}
-            width={listW}
-          />
-        </Box>
-        <Box width={1} flexShrink={0} flexDirection="column">
-          <VLine height={serverH} />
-        </Box>
-        <LogPane
-          title={servers[serverIdx]?.label ?? 'No servers'}
-          logs={servers[serverIdx]?.logs ?? []}
-          height={serverH}
-          scrollOffset={serverScroll}
           width={logW}
         />
       </Box>
@@ -885,6 +750,6 @@ export async function runTaskPipeline(
     process.exit(1);
   }
   console.log(`\n  ${options.title}: all phases passed.\n`);
-  // stdin, read by pause(), would keep the process alive until cleanup's timer exits with 130.
+  // stdin, which the TUI reads, would keep the process alive until cleanup's timer exits with 130.
   process.exit(0);
 }
