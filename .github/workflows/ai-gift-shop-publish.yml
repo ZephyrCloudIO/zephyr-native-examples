@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - metro/ai-gift-shop/**
+      # A negation only excludes what a pattern before it matched. Documentation changes don't
+      # republish to production.
+      - '!metro/ai-gift-shop/**/*.md'
       - patches/**
       - package.json
       - pnpm-lock.yaml
@@ -32,6 +35,14 @@ jobs:
       matrix:
         platform: [ios, android]
     steps:
+      - name: Check the ZE_SECRET_TOKEN secret
+        env:
+          ZE_SECRET_TOKEN: ${{ secrets.ZE_SECRET_TOKEN }}
+        run: |
+          if [ -z "$ZE_SECRET_TOKEN" ]; then
+            echo "::error title=Missing ZE_SECRET_TOKEN::This workflow publishes to Zephyr with the ZE_SECRET_TOKEN repository secret, which is not set. Add it under Settings > Secrets and variables > Actions, then re-run the workflow."
+            exit 1
+          fi
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
