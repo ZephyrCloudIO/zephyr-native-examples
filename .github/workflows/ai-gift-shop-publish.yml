@@ -54,4 +54,4 @@ jobs:
       - run: pnpm publish:${{ matrix.platform }}
         working-directory: metro/ai-gift-shop
         env:
-          ZE_SECRET_TOKEN: ${{ secrets.ZE_CI_TOKEN }}
+          ZE_CI_TOKEN: ${{ secrets.ZE_CI_TOKEN }}
