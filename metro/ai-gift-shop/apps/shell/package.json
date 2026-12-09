@@ -7,8 +7,8 @@
     "start": "expo start --port 8081",
     "ios": "expo run:ios --no-bundler",
     "android": "expo run:android --no-bundler",
-    "ios:release": "expo prebuild -p ios && ZE_ENV=${ZE_ENV:-demo-ios} react-native run-ios --mode Release --no-packager",
-    "android:release": "expo prebuild -p android && ZE_ENV=${ZE_ENV:-demo-android} react-native run-android --mode release --no-packager",
+    "ios:release": "expo prebuild -p ios && react-native run-ios --mode Release --no-packager",
+    "android:release": "expo prebuild -p android && react-native run-android --mode release --no-packager",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

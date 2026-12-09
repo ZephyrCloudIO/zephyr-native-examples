@@ -2,17 +2,27 @@
   "expo": {
     "name": "AI Gift Shop",
     "slug": "ai-gift-shop",
+    "owner": "zephyr-cloud-io",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "io.zephyr.examples.aigiftshop",
-      "supportsTablet": false
+      "appleTeamId": "766PLUYVHQ",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "io.zephyr.examples.aigiftshop"
     },
-    "plugins": ["./plugins/with-federated-bundle"]
+    "plugins": ["./plugins/with-federated-bundle"],
+    "extra": {
+      "eas": {
+        "projectId": "e5c3c35c-9eb4-49db-a154-fe7a3acef42d"
+      }
+    }
   }
 }

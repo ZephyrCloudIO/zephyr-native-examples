@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+---
+# Phase 3: gift-recommendations is rolled back to v1 in the dashboard. Only the remote changed, so
+# the prompt lists only it; after the restart the Host stays on v2 and the carousel is back on v1.
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_recommendations
+    timeout: 240000
+- assertNotVisible:
+    id: update-prompt-gift_host
+- tapOn:
+    id: update-restart
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v2
+    timeout: 60000
+- runFlow: open-product.yaml
+- extendedWaitUntil:
+    visible:
+      id: gift_recommendations-version
+      text: v1
+    timeout: 30000
+- assertNotVisible:
+    id: gift_recommendations-failed

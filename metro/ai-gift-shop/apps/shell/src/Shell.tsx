@@ -11,6 +11,7 @@ import {
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {HostErrorBoundary} from './HostErrorBoundary';
 import {shellServices} from './services';
+import {UpdatePrompt} from './UpdatePrompt';
 
 const Host = React.lazy(() => import('gift_host/App'));
 
@@ -21,6 +22,7 @@ const Host = React.lazy(() => import('gift_host/App'));
  *   navigators and the remotes read this provider's insets.
  * - ShellServicesContext: the native capabilities from services.ts.
  * - The status bar, following the device's light/dark setting.
+ * - UpdatePrompt: asks to restart when a newer Host or remote has been downloaded.
  */
 export default function Shell() {
   const theme = useTheme();
@@ -35,6 +37,7 @@ export default function Shell() {
             </React.Suspense>
           </HostErrorBoundary>
         </View>
+        <UpdatePrompt />
       </ShellServicesContext>
     </SafeAreaProvider>
   );

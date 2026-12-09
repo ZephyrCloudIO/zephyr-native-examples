@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+---
+# Phase 4: v3 of both is published and fixes the remote. After the restart both run v3.
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_recommendations
+    timeout: 240000
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_host
+    timeout: 240000
+- tapOn:
+    id: update-restart
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v3
+    timeout: 60000
+- runFlow: open-product.yaml
+- extendedWaitUntil:
+    visible:
+      id: gift_recommendations-version
+      text: v3
+    timeout: 30000
+- assertNotVisible:
+    id: gift_recommendations-failed

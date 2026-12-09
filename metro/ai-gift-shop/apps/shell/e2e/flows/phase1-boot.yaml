@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+---
+# Phase 1: the first launch after a fresh install loads the Host and the remote from their demo
+# environments, both on v1.
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v1
+    timeout: 90000
+- runFlow: open-product.yaml
+- extendedWaitUntil:
+    visible:
+      id: gift_recommendations-version
+      text: v1
+    timeout: 30000
+- assertNotVisible:
+    id: update-prompt

@@ -8,9 +8,12 @@ import {withAsyncStartup} from '@module-federation/metro/bootstrap';
 import {registerRootComponent} from 'expo';
 import ZephyrNativeCache from 'zephyr-native-cache';
 
-// Caches the bundles the Shell loads and checks them for updates. It registers before anything
-// loads the Host.
-ZephyrNativeCache.register();
+// Caches the bundles the Shell loads and checks them for updates: every 5 minutes, or every 10
+// seconds in the demo's build (scripts/demo.tsx), so an update shows up while you watch. It
+// registers before anything loads the Host.
+ZephyrNativeCache.register({
+  pollIntervalMs: process.env.EXPO_PUBLIC_DEMO_VERSION ? 10_000 : undefined,
+});
 
 // Renders the Shell once the federation runtime has initialized its share scope.
 registerRootComponent(withAsyncStartup(() => require('./src/Shell'))());

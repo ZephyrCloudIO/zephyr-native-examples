@@ -1,0 +1,57 @@
+# Publishes the AI Gift Shop's Host and recommendations remote to Zephyr from main. Their
+# `production-ios` and `production-android` tags match CI builds of main for each platform, so
+# these publishes move the production environments that Release Shells load.
+name: Publish the AI Gift Shop remotes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - metro/ai-gift-shop/**
+      # A negation only excludes what a pattern before it matched. Documentation changes don't
+      # republish to production.
+      - '!metro/ai-gift-shop/**/*.md'
+      - patches/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .github/workflows/ai-gift-shop-publish.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ai-gift-shop-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish (${{ matrix.platform }})
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [ios, android]
+    steps:
+      - name: Check the ZE_CI_TOKEN secret
+        env:
+          ZE_CI_TOKEN: ${{ secrets.ZE_CI_TOKEN }}
+        run: |
+          if [ -z "$ZE_CI_TOKEN" ]; then
+            echo "::error title=Missing ZE_CI_TOKEN::This workflow publishes to Zephyr with the ZE_CI_TOKEN repository secret, which is not set. Add it under Settings > Secrets and variables > Actions, then re-run the workflow."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The remote first: the Host's build resolves gift-recommendations@production-<platform>.
+      - run: pnpm publish:${{ matrix.platform }}
+        working-directory: metro/ai-gift-shop
+        env:
+          ZE_CI_TOKEN: ${{ secrets.ZE_CI_TOKEN }}
