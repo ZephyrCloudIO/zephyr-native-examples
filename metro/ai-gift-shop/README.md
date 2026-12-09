@@ -159,7 +159,7 @@ Zephyr keeps an environment's dependency entries: a new Shell version deployed t
 
 ### Publishing
 
-On `main`, `.github/workflows/ai-gift-shop-publish.yml` publishes the remote, then the Host, for both platforms, which moves the production environments. It needs the repository secret `ZE_SECRET_TOKEN`; without it the workflow's first step fails. Changes to Markdown files alone don't trigger it. By hand, from `metro/ai-gift-shop`:
+On `main`, `.github/workflows/ai-gift-shop-publish.yml` publishes the remote, then the Host, for both platforms, which moves the production environments. It needs the repository secret `ZE_CI_TOKEN`, which the workflow passes to the builds as `ZE_SECRET_TOKEN`; without it the workflow's first step fails. Changes to Markdown files alone don't trigger it. By hand, from `metro/ai-gift-shop`:
 
 ```bash
 pnpm publish:ios       # the remote, then the Host
