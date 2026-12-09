@@ -70,7 +70,7 @@ ZE_ENV=demo-ios pnpm build:zephyr:ios
 ZE_ENV=demo-ios pnpm --filter native_shell ios:zephyr --local
 ```
 
-The first command publishes blue and green before the Host. `ZE_ENV` selects the deployment environment; the dependency selectors alone do not select where a build is published. Without `ZE_ENV`, assign deployments to the environment separately in Zephyr. For Android, use `demo-android` with `build:zephyr:android` and `android:zephyr`.
+The first command publishes blue and green before the Host. `ZE_ENV` sets the build's Build Env, the label a tag condition matches (Build Env is `demo-ios`); an environment that follows such a tag receives the build. It is not an environment name by itself. The dependency selectors alone do not select where a build is published. Without `ZE_ENV`, deploy the version to the environment yourself in Zephyr. For Android, use `demo-android` with `build:zephyr:android` and `android:zephyr`.
 
 A shell build fails while `native-shell` has no version in that platform's environment, because `runtimeManifest` can't resolve. For the first shell build on each platform, remove `runtimeManifest` from `apps/native-shell/zephyr.config.cjs`, publish with `ZE_ENV=demo-ios` (or `demo-android`), then put it back and rebuild.
 
