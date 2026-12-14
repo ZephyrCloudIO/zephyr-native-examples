@@ -253,8 +253,43 @@ export async function installShell(log: Log): Promise<void> {
 
 // ── Maestro ────────────────────────────────────────────────────────────────
 
+// Recent JDKs print a block of `WARNING:` lines on every Maestro run, for three things its
+// dependencies do: jansi loads a native library, picocli sets final fields reflectively and
+// GraalVM's Truffle uses sun.misc.Unsafe. Each option permits one of them, as the warnings
+// themselves suggest, which changes nothing else: the JDK allows all three already.
+const MAESTRO_JVM_OPTIONS = [
+  '--enable-native-access=ALL-UNNAMED',
+  '--enable-final-field-mutation=ALL-UNNAMED',
+  '--sun-misc-unsafe-memory-access=allow',
+];
+
+let maestroOpts: Promise<string> | undefined;
+
+/**
+ * `MAESTRO_OPTS` for the JDK Maestro runs on: yours, plus the options above that this JDK
+ * accepts. A JDK that doesn't know an option refuses to start with it, so each is tried first.
+ */
+function maestroJvmOptions(): Promise<string> {
+  maestroOpts ??= (async () => {
+    // The `java` Maestro's launcher picks.
+    const java = process.env.JAVA_HOME
+      ? join(process.env.JAVA_HOME, 'bin/java')
+      : 'java';
+    const accepted = await Promise.all(
+      MAESTRO_JVM_OPTIONS.map(async option => {
+        const {exitCode} = await execa(java, [option, '-version'], {
+          reject: false,
+        });
+        return exitCode === 0 ? option : undefined;
+      }),
+    );
+    return [process.env.MAESTRO_OPTS, ...accepted].filter(Boolean).join(' ');
+  })();
+  return maestroOpts;
+}
+
 /** Runs a flow from apps/shell/e2e/flows, e.g. `phase1-boot.yaml`. */
-export function maestro(flow: string, log: Log): Promise<void> {
+export async function maestro(flow: string, log: Log): Promise<void> {
   return execArgs(
     'maestro',
     [
@@ -266,6 +301,6 @@ export function maestro(flow: string, log: Log): Promise<void> {
       join(FLOWS, flow),
     ],
     log,
-    {cwd: ROOT},
+    {cwd: ROOT, env: {MAESTRO_OPTS: await maestroJvmOptions()}},
   );
 }
