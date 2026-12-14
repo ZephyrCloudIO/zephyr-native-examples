@@ -5,15 +5,16 @@ type Log = (message: LogMessage) => void;
 
 /**
  * Makes sure a simulator or emulator is running before anything is installed on it. If none is,
- * asks before booting one: you might be about to plug in a device. The device is left running.
- * `ZE_IOS_SIMULATOR` / `ZE_ANDROID_AVD` pick which one to boot.
+ * it boots one, and with `confirmBoot` asks first: you might be about to plug in a device. The
+ * device is left running. `ZE_IOS_SIMULATOR` / `ZE_ANDROID_AVD` pick which one to boot.
  */
 export async function ensureDevice(
   platform: 'ios' | 'android',
   log: Log,
+  confirmBoot: boolean,
 ): Promise<void> {
-  if (platform === 'android') await ensureAndroidDevice(log);
-  else await ensureIosSimulator(log);
+  if (platform === 'android') await ensureAndroidDevice(log, confirmBoot);
+  else await ensureIosSimulator(log, confirmBoot);
 }
 
 async function listAndroidDevices(): Promise<string[]> {
@@ -26,7 +27,10 @@ async function listAndroidDevices(): Promise<string[]> {
     .map(line => line.split('\t')[0]!);
 }
 
-async function ensureAndroidDevice(log: Log): Promise<void> {
+async function ensureAndroidDevice(
+  log: Log,
+  confirmBoot: boolean,
+): Promise<void> {
   const devices = await listAndroidDevices();
   if (devices.length > 0) {
     log(`Android device(s) ready: ${devices.join(', ')}`);
@@ -52,14 +56,15 @@ async function ensureAndroidDevice(log: Log): Promise<void> {
       `ZE_ANDROID_AVD="${avd}" not found. Available: ${avds.join(', ')}`,
     );
 
-  await pause(
-    `No Android device connected. Continue to boot AVD **${avd}**, or Ctrl+C to abort.`,
-    log,
-    {
-      label: '▶ BOOT DEVICE',
-      prompt: 'Press SPACE to boot · Ctrl+C to abort',
-    },
-  );
+  if (confirmBoot)
+    await pause(
+      `No Android device connected. Continue to boot AVD **${avd}**, or Ctrl+C to abort.`,
+      log,
+      {
+        label: '▶ BOOT DEVICE',
+        prompt: 'Press SPACE to boot · Ctrl+C to abort',
+      },
+    );
   log(`Booting AVD "${avd}"…`);
   execa('emulator', ['-avd', avd, '-no-boot-anim'], {
     detached: true,
@@ -85,7 +90,10 @@ async function ensureAndroidDevice(log: Log): Promise<void> {
   throw new Error(`AVD "${avd}" did not finish booting within 3 minutes.`);
 }
 
-async function ensureIosSimulator(log: Log): Promise<void> {
+async function ensureIosSimulator(
+  log: Log,
+  confirmBoot: boolean,
+): Promise<void> {
   const {stdout: bootedList} = await execa(
     'xcrun',
     ['simctl', 'list', 'devices', 'booted'],
@@ -143,14 +151,15 @@ async function ensureIosSimulator(log: Log): Promise<void> {
         : `No iPhone simulator in runtime "${runtime}".`,
     );
 
-  await pause(
-    `No iOS simulator booted. Continue to boot **${device.name}**, or Ctrl+C to abort.`,
-    log,
-    {
-      label: '▶ BOOT DEVICE',
-      prompt: 'Press SPACE to boot · Ctrl+C to abort',
-    },
-  );
+  if (confirmBoot)
+    await pause(
+      `No iOS simulator booted. Continue to boot **${device.name}**, or Ctrl+C to abort.`,
+      log,
+      {
+        label: '▶ BOOT DEVICE',
+        prompt: 'Press SPACE to boot · Ctrl+C to abort',
+      },
+    );
   log(`Booting simulator "${device.name}"…`);
   await execa('xcrun', ['simctl', 'boot', device.udid], {reject: false});
   execa('open', ['-a', 'Simulator'], {reject: false}).catch(() => {});

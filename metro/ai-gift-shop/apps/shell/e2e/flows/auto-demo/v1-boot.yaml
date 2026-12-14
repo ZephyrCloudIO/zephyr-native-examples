@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+# v1: the first launch after a fresh install loads the Host from its demo environment, and the
+# catalog renders.
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v1
+    timeout: 90000
+- runFlow: browse-catalog.yaml
+- assertNotVisible:
+    id: update-prompt

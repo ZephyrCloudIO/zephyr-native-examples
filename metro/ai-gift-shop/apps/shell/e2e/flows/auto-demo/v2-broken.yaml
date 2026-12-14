@@ -1,0 +1,33 @@
+appId: ${APP_ID}
+---
+# v2: a bad release of the Host is published. The Shell downloads it and asks to restart. After
+# the restart the Host runs v2 and its catalog throws while rendering: the Shop tab keeps its hero
+# and shows an error card where the squishes were, and the other tabs still open.
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_host
+    timeout: 240000
+- tapOn:
+    id: update-restart
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v2
+    timeout: 60000
+- extendedWaitUntil:
+    visible:
+      id: catalog-failed
+    timeout: 30000
+- assertVisible:
+    id: catalog-error
+    text: .*v2.*
+- assertNotVisible:
+    id: product-gpt-bao-bun
+- tapOn:
+    id: tab-under-the-hood
+- assertVisible:
+    id: under-the-hood
+- tapOn:
+    id: tab-shop
+- assertVisible:
+    id: catalog-failed

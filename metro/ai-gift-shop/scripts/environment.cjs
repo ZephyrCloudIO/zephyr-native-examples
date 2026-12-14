@@ -2,7 +2,7 @@
 
 /**
  * The Zephyr environment a build resolves its remotes from, as a selector suffix: `demo-${target}`
- * when `EXPO_PUBLIC_DEMO_VERSION` is set (the demo's builds, scripts/demo.tsx), and
+ * when `EXPO_PUBLIC_DEMO_VERSION` is set (the demos' builds, scripts/lib/demo.ts), and
  * `production-${target}` otherwise. Zephyr replaces `${target}` with `ios` or `android`, so it
  * stays a literal here.
  *
