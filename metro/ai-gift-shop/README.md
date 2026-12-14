@@ -78,7 +78,7 @@ Native modules reach the Host and the remote in two ways:
 
 **Under the hood** (third tab) shows this at runtime: each app's bundle URL, the shared modules and which app provided them, and which native packages are shared or kept behind services. Its **Show app boundaries** switch outlines what each app renders in its color.
 
-Failures stay inside their boundary. If the recommendations remote can't be loaded, the Host shows a placeholder where the carousel would be and the rest of the shop works. If the Host can't be loaded, the Shell shows a retry screen.
+Failures stay inside their boundary. If the recommendations remote can't be loaded, the Host shows a placeholder where the carousel would be and the rest of the shop works. If the Shop tab's catalog throws while rendering, the tab shows an error card under its hero and the other tabs work. If the Host can't be loaded, the Shell shows a retry screen.
 
 ## Shared modules and native dependencies
 
@@ -131,7 +131,7 @@ Each app's `zephyr.config.cjs` names its Zephyr application, in the organization
 | `gift_host`            | `gift-host`            | `gift_recommendations: 'gift-recommendations@production-${target}'` |                           |
 | `gift_recommendations` | `gift-recommendations` |                                                                     |                           |
 
-Zephyr replaces `${target}` with `ios` or `android`. Builds with `EXPO_PUBLIC_DEMO_VERSION` set (the [update demo](#update-demo)'s) resolve `demo-${target}` instead; `scripts/environment.cjs` picks the suffix. `appName` keeps the application names short: Zephyr would otherwise derive them from the scoped package names.
+Zephyr replaces `${target}` with `ios` or `android`. Builds with `EXPO_PUBLIC_DEMO_VERSION` set (the [update demo](#update-demo)'s and the [auto demo](#auto-demo)'s) resolve `demo-${target}` instead; `scripts/environment.cjs` picks the suffix. `appName` keeps the application names short: Zephyr would otherwise derive them from the scoped package names.
 
 ### Environments
 
@@ -208,6 +208,22 @@ For step 3, open `gift-recommendations` in the Zephyr dashboard, find the `demo-
 Every build in the demo sets `EXPO_PUBLIC_DEMO_VERSION` (`v1` for the Shell). Expo inlines it into the Release bundles, and it decides three things: the selectors resolve `demo-${target}`, the Shell checks for updates every 10 seconds instead of every 5 minutes, and each app shows its version badge (`VersionBadge` in `@ai-gift-shop/ui`), the remote throwing on v2. Since the demo tags match only the platform, each publish moves its environment without a dashboard step; only the rollback is manual.
 
 It needs `ZE_SECRET_TOKEN` (the builds run without a terminal, so Zephyr can't open its login), [Maestro](https://maestro.dev), and Xcode or the Android SDK. With no simulator or emulator running it offers to boot one (`ZE_IOS_SIMULATOR`, `ZE_ANDROID_AVD` pick which). The Maestro flows are in `apps/shell/e2e/flows`.
+
+### Auto demo
+
+`pnpm auto-demo:ios` (or `auto-demo:android`) is a shorter update demo that runs on its own. Only the Host changes, nothing happens in the dashboard, and Maestro drives the app:
+
+| Step | What happens                                                                                                                                                           | On screen                                                                                                                                        |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Boots a simulator or emulator if none is running, publishes v1 of the Host, builds a Release Shell (only when its sources changed), installs it fresh and launches it. | `gift_host v1` on the Shop tab. Maestro scrolls through the catalog and back.                                                                    |
+| 2    | Pauses on v1. Then publishes v2 of the Host, a bad release: its catalog throws while rendering.                                                                        | The update prompt. After **Restart now**: `gift_host v2`, and an error card where the catalog was. The hero stays and the other tabs still open. |
+| 3    | Pauses on v2. Then publishes v3, which fixes the catalog.                                                                                                              | The update prompt. After the restart: `gift_host v3` in a dark yellow theme, and Maestro scrolls through the catalog again.                      |
+
+Press SPACE or ENTER at each pause to ship the next version.
+
+The v2 build also sets `EXPO_PUBLIC_DEMO_BREAK=catalog`, which makes the Shop tab's catalog throw; the Shop tab catches it, so the failure stays inside the tab. The v3 build sets `EXPO_PUBLIC_DEMO_THEME=yellow`, which switches the Host's copy of `@ai-gift-shop/ui` to a dark yellow theme, so v3 is easy to tell from v1. The recommendations remote isn't published: the Host builds against whatever version `gift-recommendations@demo-<platform>` serves, and the flows stay off the product pages and the cart, which load it.
+
+It needs what the update demo needs, and uses the same Shell build. Its Maestro flows are in `apps/shell/e2e/flows/auto-demo`.
 
 ### How the builds work
 

@@ -9,7 +9,7 @@ import {registerRootComponent} from 'expo';
 import ZephyrNativeCache from 'zephyr-native-cache';
 
 // Caches the bundles the Shell loads and checks them for updates: every 5 minutes, or every 10
-// seconds in the demo's build (scripts/demo.tsx), so an update shows up while you watch. It
+// seconds in the demos' build (scripts/lib/demo.ts), so an update shows up while you watch. It
 // registers before anything loads the Host.
 ZephyrNativeCache.register({
   pollIntervalMs: process.env.EXPO_PUBLIC_DEMO_VERSION ? 10_000 : undefined,

@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+---
+# From the top of the Shop tab: scrolls down to the last squish and back up to the hero, where
+# the Host's version badge is.
+- assertVisible:
+    id: product-gpt-bao-bun
+- scrollUntilVisible:
+    element:
+      id: product-deepseek-whale
+    direction: DOWN
+    speed: 20
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: gift_host-version
+    direction: UP
+    speed: 20
+    timeout: 30000

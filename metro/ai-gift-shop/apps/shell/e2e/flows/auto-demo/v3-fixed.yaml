@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+---
+# v3: the fix is published. After the restart the Host runs v3 and the catalog is back, in v3's
+# dark yellow theme.
+- extendedWaitUntil:
+    visible:
+      id: update-prompt-gift_host
+    timeout: 240000
+- tapOn:
+    id: update-restart
+- extendedWaitUntil:
+    visible:
+      id: gift_host-version
+      text: v3
+    timeout: 60000
+- assertNotVisible:
+    id: catalog-failed
+- runFlow: browse-catalog.yaml

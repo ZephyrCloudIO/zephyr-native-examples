@@ -57,9 +57,40 @@ export const darkTheme: Theme = {
   success: '#4CC38A',
 };
 
+// The auto demo's v3 (scripts/auto-demo.tsx) builds the Host with EXPO_PUBLIC_DEMO_THEME=yellow,
+// so the fixed version looks different from v1 at a glance: dark yellow instead of pink.
+const yellowLightTheme: Theme = {
+  dark: false,
+  background: '#F3DE8A',
+  surface: '#FFF6D1',
+  surfaceMuted: '#EBD06A',
+  text: '#2E2400',
+  textMuted: '#6B5A1E',
+  border: '#DCC365',
+  accent: '#8F6400',
+  onAccent: '#FFFFFF',
+  success: '#2E9E6A',
+};
+
+const yellowDarkTheme: Theme = {
+  dark: true,
+  background: '#2A2206',
+  surface: '#3A2F0A',
+  surfaceMuted: '#4A3C0E',
+  text: '#FFF4CC',
+  textMuted: '#C9B878',
+  border: '#57471A',
+  accent: '#E6B422',
+  onAccent: '#231A00',
+  success: '#4CC38A',
+};
+
 /** Follows the device's light/dark setting. */
 export function useTheme(): Theme {
-  return useColorScheme() === 'dark' ? darkTheme : lightTheme;
+  const dark = useColorScheme() === 'dark';
+  if (process.env.EXPO_PUBLIC_DEMO_THEME === 'yellow')
+    return dark ? yellowDarkTheme : yellowLightTheme;
+  return dark ? darkTheme : lightTheme;
 }
 
 /** Each app's color, used to outline what it renders when boundaries are shown. */
@@ -78,7 +109,7 @@ export function formatPrice(cents: number): string {
 
 /**
  * The demo version this bundle was built as (`v1`, `v2`, `v3`), from `EXPO_PUBLIC_DEMO_VERSION`
- * at build time; undefined outside the demo's builds (scripts/demo.tsx). Expo inlines the value
+ * at build time; undefined outside the demos' builds (scripts/lib/demo.ts). Expo inlines the value
  * into each app's own copy of this package, so every app reports its own version.
  */
 export const DEMO_VERSION: string | undefined =
