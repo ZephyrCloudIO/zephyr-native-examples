@@ -17,9 +17,9 @@ patchedDependencies:
   expo@58.1.0:
     hash: 612fd8df2af46a44644c5415d923b3f936cb8ab755317e375a221763c555e429
     path: patches/expo@58.1.0.patch
-  zephyr-metro-plugin@0.0.0-canary.85:
-    hash: b2e82c23f08b7f33b70deadc062f1fe8abb446d6f50fa10f07ac72e96911cd8b
-    path: patches/zephyr-metro-plugin@0.0.0-canary.85.patch
+  zephyr-metro-plugin@1.11.0:
+    hash: 5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1
+    path: patches/zephyr-metro-plugin@1.11.0.patch
 
 importers:
 
@@ -129,8 +129,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       zephyr-metro-plugin:
-        specifier: 1.9.0
-        version: 1.9.0(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))
 
   metro/ai-gift-shop/apps/recommendations:
     dependencies:
@@ -187,8 +187,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       zephyr-metro-plugin:
-        specifier: 1.9.0
-        version: 1.9.0(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))
 
   metro/ai-gift-shop/apps/shell:
     dependencies:
@@ -223,8 +223,8 @@ importers:
         specifier: 4.30.1
         version: 4.30.1(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
       zephyr-native-cache:
-        specifier: 1.9.0
-        version: 1.9.0(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
+        specifier: 1.11.0
+        version: 1.11.0(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
     devDependencies:
       '@module-federation/metro':
         specifier: 2.9.5
@@ -269,8 +269,8 @@ importers:
         specifier: 6.0.3
         version: 6.0.3
       zephyr-metro-plugin:
-        specifier: 1.9.0
-        version: 1.9.0(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))
 
   metro/ai-gift-shop/packages/contracts:
     devDependencies:
@@ -390,8 +390,8 @@ importers:
         specifier: 5.0.4
         version: 5.0.4
       zephyr-metro-plugin:
-        specifier: 0.0.0-canary.85
-        version: 0.0.0-canary.85(patch_hash=b2e82c23f08b7f33b70deadc062f1fe8abb446d6f50fa10f07ac72e96911cd8b)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
   metro/native-shell/apps/native-shell:
     dependencies:
@@ -402,8 +402,8 @@ importers:
         specifier: 0.80.0
         version: 0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)
       zephyr-native-cache:
-        specifier: 0.0.0-canary.85
-        version: 0.0.0-canary.85(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)
+        specifier: 1.11.0
+        version: 1.11.0(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)
     devDependencies:
       '@babel/core':
         specifier: ^7.25.2
@@ -478,8 +478,8 @@ importers:
         specifier: 5.0.4
         version: 5.0.4
       zephyr-metro-plugin:
-        specifier: 0.0.0-canary.85
-        version: 0.0.0-canary.85(patch_hash=b2e82c23f08b7f33b70deadc062f1fe8abb446d6f50fa10f07ac72e96911cd8b)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
   metro/native-shell/apps/remote-blue:
     dependencies:
@@ -557,8 +557,8 @@ importers:
         specifier: 5.0.4
         version: 5.0.4
       zephyr-metro-plugin:
-        specifier: 0.0.0-canary.85
-        version: 0.0.0-canary.85(patch_hash=b2e82c23f08b7f33b70deadc062f1fe8abb446d6f50fa10f07ac72e96911cd8b)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
   metro/native-shell/apps/remote-green:
     dependencies:
@@ -636,8 +636,8 @@ importers:
         specifier: 5.0.4
         version: 5.0.4
       zephyr-metro-plugin:
-        specifier: 0.0.0-canary.85
-        version: 0.0.0-canary.85(patch_hash=b2e82c23f08b7f33b70deadc062f1fe8abb446d6f50fa10f07ac72e96911cd8b)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        specifier: 1.11.0
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
 packages:
 
@@ -5380,47 +5380,26 @@ packages:
   yoga-layout@3.2.1:
     resolution: {integrity: sha512-0LPOt3AxKqMdFBZA3HBAt/t/8vIKq7VaQYbuA8WxCgung+p9TVyKRYdpvCb80HcdTN2NkbIKbhNwKUfm3tQywQ==}
 
-  zephyr-agent@0.0.0-canary.85:
-    resolution: {integrity: sha512-VfuQ2noQhVr904gwD6r/95TCiZHGC1No4JowsGMtiLPC4gJ/UjNkpa/xKU09fmu0kaUn7161fsMe/akzFCJV/A==}
+  zephyr-agent@1.11.0:
+    resolution: {integrity: sha512-a2BYYyOmj/wsbgqHzRssfBZ4SbFYE3zOxPD6tt3GvCH8rb2N/EaBfcKB6fnE/wa0nHyPbPYQ28h1wmZAGHEMHw==}
 
-  zephyr-agent@1.9.0:
-    resolution: {integrity: sha512-77LdW+lF+nCBU1zT65Exmtljj2CrI1r2BSuPVpCTDAkuGemenmwHyaMp1HgnyJHSHWakdRYs4LizcpZvAry4dw==}
+  zephyr-edge-contract@1.11.0:
+    resolution: {integrity: sha512-Htxr8IHOVRlPtPkhsRjRYhZlT+RjO0STyH+ASNZaYjPeV96y1EFL9ixeg2/0xpAtgGw1R/IP/LLTJtBlefoswg==}
 
-  zephyr-edge-contract@0.0.0-canary.85:
-    resolution: {integrity: sha512-qDmsIWHsA2cZE5wsyYSVi15+hephWwoR8QNq+QSJ4c8ZbxaTLoH+iQRF5Ra+G1x73fbpiXHP+f42lFfBq044FA==}
-
-  zephyr-edge-contract@1.9.0:
-    resolution: {integrity: sha512-G93o2CkhTlJjyNem6cYx1nfnEYbWxDwHRrD6mgd/8+hF/OedxFhtTdSUzXf6YdRD8BtZUBzJOEDZEKTHeDEr6g==}
-
-  zephyr-metro-plugin@0.0.0-canary.85:
-    resolution: {integrity: sha512-Qbw4HitWnxKnJy1DGBJTi366s0WP2jerlDaKy2nNlbfs27AF33V3LCXIBLiQOVldpuT9cvzGPoiIAo1Q6Xdw5Q==}
+  zephyr-metro-plugin@1.11.0:
+    resolution: {integrity: sha512-a++1SKkhDw0cI8YrtOahBCoXkyx8lSZtovhs+xLIPOYyIVSpe8kEXqcFp19NQWif6k+XeDij+C2H1sTfnq7L8g==}
     peerDependencies:
       metro: '>=0.70.0'
       react-native: '>=0.60.0'
 
-  zephyr-metro-plugin@1.9.0:
-    resolution: {integrity: sha512-B+sxt+TzAZ4Rxq97GfrmEs0w8inFM0fgprl9FwD+X193E8x5C4O7iPSpKhlnkWb1ECTX4dx0d7hqLPZd8gtFTw==}
-    peerDependencies:
-      metro: '>=0.70.0'
-      react-native: '>=0.60.0'
-
-  zephyr-native-cache@0.0.0-canary.85:
-    resolution: {integrity: sha512-MHIv0pzdlrRw2ylLCqf5FcLwTX/31xnViNEQy2hHHfj7x+mQEVSvg+8o9zRNfE8rJB4vt3/cJDYBnrO9x3c0lA==}
+  zephyr-native-cache@1.11.0:
+    resolution: {integrity: sha512-QSLk7h1r0lMLIoKVQaJmDLAqgj6s8c1CbYWUNlCUTJlJEVVab5IZFWGKXIYbgQ6f8Ka0KwQDM9pIP8AfikxXxQ==}
     peerDependencies:
       react: '>=19.0.0'
       react-native: '>=0.79.0'
 
-  zephyr-native-cache@1.9.0:
-    resolution: {integrity: sha512-Us5M5AaL9YSQUaDthdgqHZfNLqyX85jO9uYbclouPltfrgccu4HCbrbyvE976oNnzJ2aw63c816f9cQFFQXDtw==}
-    peerDependencies:
-      react: '>=19.0.0'
-      react-native: '>=0.79.0'
-
-  zephyr-native-internal@0.0.0-canary.85:
-    resolution: {integrity: sha512-RPYqyJjhA+Gnrgpxhcv18gY0qdzp9RJPvn0CxKWYSqKUFeKYfRrEttR4/i7hbIfJ/03CORRgVvP5IcDiZoGNsg==}
-
-  zephyr-native-internal@1.9.0:
-    resolution: {integrity: sha512-g16M244eMEdVo1fiIqTajBuxIUMstw4TKW38NXHDt5P1tGyqpUJNfNmI1Jo5xDANAN/vvKGURiqizrEwQ8nFgA==}
+  zephyr-native-internal@1.11.0:
+    resolution: {integrity: sha512-JN+izVMPfk+b4XrpQFdRy6c1A0H1wZslBzngVpiUfWsMVV9889GkFlKfIY+fhA0ZUs0n1pQ+5Eu/ayhM8BcZ4A==}
 
 snapshots:
 
@@ -11264,7 +11243,7 @@ snapshots:
 
   yoga-layout@3.2.1: {}
 
-  zephyr-agent@0.0.0-canary.85:
+  zephyr-agent@1.11.0:
     dependencies:
       '@bybrave/proper-lockfile2': 5.0.0
       '@toon-format/toon': 4.4.0
@@ -11276,86 +11255,56 @@ snapshots:
       jiti: 2.7.0
       jose: 6.2.13
       open: 11.0.4
-      zephyr-edge-contract: 0.0.0-canary.85
+      zephyr-edge-contract: 1.11.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-agent@1.9.0:
-    dependencies:
-      '@bybrave/proper-lockfile2': 5.0.0
-      '@toon-format/toon': 4.4.0
-      axios: 1.21.0(debug@4.4.3)
-      ci-info: 4.4.0
-      debug: 4.4.3
-      eventsource: 5.1.3
-      https-proxy-agent: 9.1.0
-      jiti: 2.7.0
-      jose: 6.2.13
-      open: 11.0.4
-      zephyr-edge-contract: 1.9.0
-    transitivePeerDependencies:
-      - kerberos
-      - supports-color
+  zephyr-edge-contract@1.11.0: {}
 
-  zephyr-edge-contract@0.0.0-canary.85: {}
-
-  zephyr-edge-contract@1.9.0: {}
-
-  zephyr-metro-plugin@0.0.0-canary.85(patch_hash=b2e82c23f08b7f33b70deadc062f1fe8abb446d6f50fa10f07ac72e96911cd8b)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)):
+  zephyr-metro-plugin@1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)):
     dependencies:
       metro: 0.82.5
       react-native: 0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)
       yaml: 2.9.1
-      zephyr-agent: 0.0.0-canary.85
-      zephyr-edge-contract: 0.0.0-canary.85
-      zephyr-native-internal: 0.0.0-canary.85
+      zephyr-agent: 1.11.0
+      zephyr-edge-contract: 1.11.0
+      zephyr-native-internal: 1.11.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-metro-plugin@1.9.0(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0)):
+  zephyr-metro-plugin@1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.87.1)(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0)):
     dependencies:
       metro: 0.87.1
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0)
       yaml: 2.9.1
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
-      zephyr-native-internal: 1.9.0
+      zephyr-agent: 1.11.0
+      zephyr-edge-contract: 1.11.0
+      zephyr-native-internal: 1.11.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
 
-  zephyr-native-cache@0.0.0-canary.85(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0):
+  zephyr-native-cache@1.11.0(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0):
     dependencies:
       react: 19.1.0
       react-native: 0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)
-      zephyr-edge-contract: 0.0.0-canary.85
+      zephyr-edge-contract: 1.11.0
 
-  zephyr-native-cache@1.9.0(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0):
+  zephyr-native-cache@1.11.0(react-native@0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0):
     dependencies:
       react: 19.3.0
       react-native: 0.88.1(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@6.0.3))(@types/react@19.3.3)(react@19.3.0)
-      zephyr-edge-contract: 1.9.0
+      zephyr-edge-contract: 1.11.0
 
-  zephyr-native-internal@0.0.0-canary.85:
+  zephyr-native-internal@1.11.0:
     dependencies:
-      '@babel/parser': 7.29.11
+      '@babel/parser': 7.29.17
       hermes-parser: 0.36.1
       magic-string: 1.2.3
-      zephyr-agent: 0.0.0-canary.85
-      zephyr-edge-contract: 0.0.0-canary.85
-    transitivePeerDependencies:
-      - kerberos
-      - supports-color
-
-  zephyr-native-internal@1.9.0:
-    dependencies:
-      '@babel/parser': 7.29.11
-      hermes-parser: 0.36.1
-      magic-string: 1.2.3
-      zephyr-agent: 1.9.0
-      zephyr-edge-contract: 1.9.0
+      zephyr-agent: 1.11.0
+      zephyr-edge-contract: 1.11.0
     transitivePeerDependencies:
       - kerberos
       - supports-color
