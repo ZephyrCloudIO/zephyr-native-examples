@@ -75,6 +75,18 @@ function federate(appDir, config, federation) {
   //   (the update demo's v3 publish shipped v2). Keying the whole cache on the values keeps them
   //   apart. This stays until the bundle commands vary the transform cache by these values
   //   themselves; check module-federation/core#5366 before removing it.
+  // - Its Metro knows every option in the config. Expo builds its default config with Metro
+  //   0.88.1 (@expo/metro-config), React Native's CLI loads it with Metro 0.87.1, and that Metro
+  //   prints a "Validation Warning: Unknown option" for each of these four, twice per build. They
+  //   are new in 0.88 and hold their defaults, so dropping them changes nothing. This stays until
+  //   React Native's CLI and Expo run the same Metro.
+  for (const option of [
+    'unstable_middleware',
+    'unstable_onServerCreated',
+    'unstable_priorityMiddleware',
+  ])
+    delete config.server[option];
+  delete config.unstable_hedgeCacheReadsAfterMs;
   config.cacheVersion = [
     config.cacheVersion,
     ...Object.keys(process.env)

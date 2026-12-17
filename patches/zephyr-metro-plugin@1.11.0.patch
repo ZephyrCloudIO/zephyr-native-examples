@@ -1,5 +1,5 @@
 diff --git a/dist/lib/zephyr-metro-command-wrapper.js b/dist/lib/zephyr-metro-command-wrapper.js
-index a15eeaf0400fc1d4e32aad1b2075a0c32a9cd766..0b82e3417b806a998750dfed6700b4358fa63e95 100644
+index d868994e63f76441c6a7d91d6065487e04049f52..4edbd6cf09f9b0b69ab23eaeda85e0a783905a36 100644
 --- a/dist/lib/zephyr-metro-command-wrapper.js
 +++ b/dist/lib/zephyr-metro-command-wrapper.js
 @@ -34,6 +34,16 @@ const external_zephyr_agent_namespaceObject = require("zephyr-agent");
@@ -19,8 +19,8 @@ index a15eeaf0400fc1d4e32aad1b2075a0c32a9cd766..0b82e3417b806a998750dfed6700b435
  function warnNativeEnvSetup() {
      if (!global.__ZEPHYR_METRO_ENV_REWRITE__ && Object.keys((0, external_zephyr_agent_namespaceObject.collectZEPublicVars)(process.env)).length > 0) external_zephyr_agent_namespaceObject.ze_log.app('Zephyr native env: metro.config.js does not use withZephyr; ZE_PUBLIC_* reads are not rewritten and cannot receive environment overrides');
  }
-@@ -91,6 +101,7 @@ async function zephyrCommandWrapper(bundleFederatedRemote, loadMetroConfig, upda
-                 mfConfig: global.__METRO_FEDERATION_CONFIG
+@@ -104,6 +114,7 @@ async function zephyrCommandWrapper(bundleFederatedRemote, loadMetroConfig, upda
+                 assetsDest: args[0][0].assetsDest
              });
              await zephyrMetroPlugin.beforeBuild();
 +            await writeBuildInfo(context, zephyrMetroPlugin.zephyr_engine);
@@ -28,7 +28,7 @@ index a15eeaf0400fc1d4e32aad1b2075a0c32a9cd766..0b82e3417b806a998750dfed6700b435
              updateManifest();
              const res = await withFederationOverrides(zephyrMetroPlugin, ()=>bundleFederatedRemote(...args));
 diff --git a/dist/lib/zephyr-metro-command-wrapper.mjs b/dist/lib/zephyr-metro-command-wrapper.mjs
-index c10389ceea40f68bcf758bae4d7e6b86908ebcdc..a3919bffaea6cf458b54876ee69df6e91f3d7d45 100644
+index 63c7ab5f787fc7923a5b741cf2e5d36d33951102..ffc43750b9e3e9b27c55b763aae556f82e46378d 100644
 --- a/dist/lib/zephyr-metro-command-wrapper.mjs
 +++ b/dist/lib/zephyr-metro-command-wrapper.mjs
 @@ -3,6 +3,18 @@ import { ZeErrors, ZephyrError, collectZEPublicVars, isZephyrDisabled, logZephyr
@@ -50,8 +50,8 @@ index c10389ceea40f68bcf758bae4d7e6b86908ebcdc..a3919bffaea6cf458b54876ee69df6e9
  function warnNativeEnvSetup() {
      if (!global.__ZEPHYR_METRO_ENV_REWRITE__ && Object.keys(collectZEPublicVars(process.env)).length > 0) ze_log.app('Zephyr native env: metro.config.js does not use withZephyr; ZE_PUBLIC_* reads are not rewritten and cannot receive environment overrides');
  }
-@@ -60,6 +72,7 @@ async function zephyrCommandWrapper(bundleFederatedRemote, loadMetroConfig, upda
-                 mfConfig: global.__METRO_FEDERATION_CONFIG
+@@ -73,6 +85,7 @@ async function zephyrCommandWrapper(bundleFederatedRemote, loadMetroConfig, upda
+                 assetsDest: args[0][0].assetsDest
              });
              await zephyrMetroPlugin.beforeBuild();
 +            await writeBuildInfo(context, zephyrMetroPlugin.zephyr_engine);
