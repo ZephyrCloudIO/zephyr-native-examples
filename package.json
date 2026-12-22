@@ -18,7 +18,8 @@
     ],
     "overrides": {
       "adm-zip": "^0.6.1",
-      "joi@>=17.1.1 <17.13.9": "17.13.9"
+      "joi@>=17.1.1 <17.13.9": "17.13.9",
+      "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
     },
     "patchedDependencies": {
       "expo@58.1.0": "patches/expo@58.1.0.patch",
