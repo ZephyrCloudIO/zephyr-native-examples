@@ -19,7 +19,8 @@
     ],
     "overrides": {
       "adm-zip": "^0.6.1",
-      "metro@0.82.5>image-size": "2.0.3"
+      "metro@0.82.5>image-size": "2.0.3",
+      "cross-spawn@>=7.0.0 <7.1.2": "7.1.2"
     },
     "patchedDependencies": {
       "expo@58.1.0": "patches/expo@58.1.0.patch",
