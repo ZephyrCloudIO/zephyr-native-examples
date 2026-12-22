@@ -17,7 +17,8 @@
       "esbuild"
     ],
     "overrides": {
-      "adm-zip": "^0.6.1"
+      "adm-zip": "^0.6.1",
+      "joi@>=17.1.1 <17.13.9": "17.13.9"
     },
     "patchedDependencies": {
       "expo@58.1.0": "patches/expo@58.1.0.patch",
