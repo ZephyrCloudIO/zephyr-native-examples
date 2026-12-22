@@ -6,6 +6,7 @@ settings:
 
 overrides:
   adm-zip: ^0.6.1
+  metro@0.82.5>image-size: 2.0.3
 
 patchedDependencies:
   '@module-federation/metro@2.9.5':
@@ -17,6 +18,9 @@ patchedDependencies:
   expo@58.1.0:
     hash: 612fd8df2af46a44644c5415d923b3f936cb8ab755317e375a221763c555e429
     path: patches/expo@58.1.0.patch
+  metro@0.82.5:
+    hash: c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac
+    path: patches/metro@0.82.5.patch
   zephyr-metro-plugin@1.11.0:
     hash: 5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1
     path: patches/zephyr-metro-plugin@1.11.0.patch
@@ -334,10 +338,10 @@ importers:
         version: 7.29.10
       '@module-federation/metro':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
+        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
       '@module-federation/metro-plugin-rnef':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
+        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
       '@module-federation/runtime':
         specifier: 0.0.0-main-20261130201655
         version: 0.0.0-main-20261130201655
@@ -373,7 +377,7 @@ importers:
         version: 19.3.0
       metro:
         specifier: 0.82.5
-        version: 0.82.5
+        version: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config:
         specifier: 0.82.5
         version: 0.82.5
@@ -391,7 +395,7 @@ importers:
         version: 5.0.4
       zephyr-metro-plugin:
         specifier: 1.11.0
-        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
   metro/native-shell/apps/native-shell:
     dependencies:
@@ -416,10 +420,10 @@ importers:
         version: 7.29.10
       '@module-federation/metro':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
+        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
       '@module-federation/metro-plugin-rnef':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
+        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
       '@module-federation/runtime':
         specifier: 0.0.0-main-20261130201655
         version: 0.0.0-main-20261130201655
@@ -461,7 +465,7 @@ importers:
         version: 19.3.0
       metro:
         specifier: 0.82.5
-        version: 0.82.5
+        version: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config:
         specifier: 0.82.5
         version: 0.82.5
@@ -479,7 +483,7 @@ importers:
         version: 5.0.4
       zephyr-metro-plugin:
         specifier: 1.11.0
-        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
   metro/native-shell/apps/remote-blue:
     dependencies:
@@ -501,10 +505,10 @@ importers:
         version: 7.29.10
       '@module-federation/metro':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
+        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
       '@module-federation/metro-plugin-rnef':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
+        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
       '@module-federation/runtime':
         specifier: 0.0.0-main-20261130201655
         version: 0.0.0-main-20261130201655
@@ -540,7 +544,7 @@ importers:
         version: 19.3.0
       metro:
         specifier: 0.82.5
-        version: 0.82.5
+        version: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config:
         specifier: 0.82.5
         version: 0.82.5
@@ -558,7 +562,7 @@ importers:
         version: 5.0.4
       zephyr-metro-plugin:
         specifier: 1.11.0
-        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
   metro/native-shell/apps/remote-green:
     dependencies:
@@ -580,10 +584,10 @@ importers:
         version: 7.29.10
       '@module-federation/metro':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
+        version: 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
       '@module-federation/metro-plugin-rnef':
         specifier: 0.0.0-main-20261130201655
-        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
+        version: 0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)
       '@module-federation/runtime':
         specifier: 0.0.0-main-20261130201655
         version: 0.0.0-main-20261130201655
@@ -619,7 +623,7 @@ importers:
         version: 19.3.0
       metro:
         specifier: 0.82.5
-        version: 0.82.5
+        version: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config:
         specifier: 0.82.5
         version: 0.82.5
@@ -637,7 +641,7 @@ importers:
         version: 5.0.4
       zephyr-metro-plugin:
         specifier: 1.11.0
-        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
+        version: 1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
 
 packages:
 
@@ -3704,9 +3708,9 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  image-size@1.2.1:
-    resolution: {integrity: sha512-rH+46sQJ2dlwfjfhCyNx5thzrv+dtmBIhPHk0zgRUukHzZ/kRueTJXoYYsclBaKcSMBWuGbOFXtioLpzTb5euw==}
-    engines: {node: '>=16.x'}
+  image-size@2.0.3:
+    resolution: {integrity: sha512-9BJAtVCBth+76NwqnEfWr3PiRnYhbquk6K/USuQ1GQajz5NgLzO7tNsnoNjHfO7LuftgkBf+CCH6j28hjMbIYQ==}
+    engines: {node: '>=18'}
     hasBin: true
 
   import-fresh@2.0.0:
@@ -4641,9 +4645,6 @@ packages:
 
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
-
-  queue@6.0.2:
-    resolution: {integrity: sha512-iHZWu+q3IdFZFX36ro/lKBkSvfkztY5Y7HMiPlOUjhupPcG2JMfst2KKEpu5XndviX/3UhFbRngUPNKtgvtZiA==}
 
   range-parser@1.2.1:
     resolution: {integrity: sha512-Hrgsx+orqoygnmhFbKaHE6c296J+HTAQXoxEF6gNupROmmGJRoyzfG3ccAveqCBrwr/2yxQ5BVd/GTl5agOwSg==}
@@ -7183,19 +7184,19 @@ snapshots:
     dependencies:
       '@module-federation/sdk': 2.9.5
 
-  '@module-federation/metro-plugin-rnef@0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)':
+  '@module-federation/metro-plugin-rnef@0.0.0-main-20261130201655(@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4))(@rnef/tools@0.7.28)':
     dependencies:
-      '@module-federation/metro': 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
+      '@module-federation/metro': 0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)
       '@rnef/tools': 0.7.28
 
-  '@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)':
+  '@module-federation/metro@0.0.0-main-20261130201655(@babel/types@7.29.17)(metro-config@0.82.5)(metro-file-map@0.82.5)(metro-resolver@0.82.5)(metro-source-map@0.82.5)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))(react@19.1.0)(typescript@5.0.4)':
     dependencies:
       '@babel/types': 7.29.17
       '@expo/metro-runtime': 5.0.5(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0))
       '@module-federation/dts-plugin': 0.0.0-main-20261130201655(typescript@5.0.4)
       '@module-federation/runtime': 0.0.0-main-20261130201655
       '@module-federation/sdk': 0.0.0-main-20261130201655
-      metro: 0.82.5
+      metro: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config: 0.82.5
       metro-file-map: 0.82.5
       metro-resolver: 0.82.5
@@ -7640,7 +7641,7 @@ snapshots:
       chalk: 4.1.2
       debug: 4.4.3
       invariant: 2.2.4
-      metro: 0.82.5
+      metro: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config: 0.82.5
       metro-core: 0.82.5
       semver: 7.8.5
@@ -7908,7 +7909,7 @@ snapshots:
       '@react-native/community-cli-plugin': 0.80.0(@react-native-community/cli@20.2.0(typescript@5.0.4))
       '@react-native/dev-middleware': 0.79.7
       '@rnef/tools': 0.7.28
-      metro: 0.82.5
+      metro: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-config: 0.82.5
       metro-core: 0.82.5
       metro-resolver: 0.82.5
@@ -9250,9 +9251,7 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  image-size@1.2.1:
-    dependencies:
-      queue: 6.0.2
+  image-size@2.0.3: {}
 
   import-fresh@2.0.0:
     dependencies:
@@ -9723,7 +9722,7 @@ snapshots:
       cosmiconfig: 5.2.1
       flow-enums-runtime: 0.0.6
       jest-validate: 29.7.0
-      metro: 0.82.5
+      metro: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-cache: 0.82.5
       metro-core: 0.82.5
       metro-runtime: 0.82.5
@@ -9983,7 +9982,7 @@ snapshots:
       '@babel/parser': 7.29.11
       '@babel/types': 7.29.11
       flow-enums-runtime: 0.0.6
-      metro: 0.82.5
+      metro: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       metro-babel-transformer: 0.82.5
       metro-cache: 0.82.5
       metro-cache-key: 0.82.5
@@ -10037,7 +10036,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  metro@0.82.5:
+  metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac):
     dependencies:
       '@babel/code-frame': 7.29.7
       '@babel/core': 7.29.7
@@ -10055,7 +10054,7 @@ snapshots:
       flow-enums-runtime: 0.0.6
       graceful-fs: 4.2.11
       hermes-parser: 0.29.1
-      image-size: 1.2.1
+      image-size: 2.0.3
       invariant: 2.2.4
       jest-worker: 29.7.0
       jsc-safe-url: 0.2.4
@@ -10481,10 +10480,6 @@ snapshots:
       side-channel: 1.1.1
 
   queue-microtask@1.2.3: {}
-
-  queue@6.0.2:
-    dependencies:
-      inherits: 2.0.4
 
   range-parser@1.2.1: {}
 
@@ -11249,9 +11244,9 @@ snapshots:
 
   zephyr-edge-contract@1.11.0: {}
 
-  zephyr-metro-plugin@1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5)(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)):
+  zephyr-metro-plugin@1.11.0(patch_hash=5eadaf0a22083a9f0d73cfa3b351899ce0f8565010727ccbc1ac1dd59d4a0aa1)(metro@0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac))(react-native@0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)):
     dependencies:
-      metro: 0.82.5
+      metro: 0.82.5(patch_hash=c45d78ac3efb1b820cb79f81f29c309ab68daa85ba50ffafc3e93e9e7879b5ac)
       react-native: 0.80.0(@babel/core@7.29.7)(@react-native-community/cli@20.2.0(typescript@5.0.4))(@types/react@19.3.0)(react@19.1.0)
       yaml: 2.9.1
       zephyr-agent: 1.11.0
